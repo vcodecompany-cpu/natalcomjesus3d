@@ -1,9 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
+import { product } from './product.mjs'
 import { checkoutUrl, setupPixel } from '../public/tracking.js'
 
-const checkout = 'https://pay.cakto.com.br/fvoyb27_1383769'
+const checkout = product.checkout
 
 test('encaminha UTMs inclusive espaços e valores repetidos', () => {
   const target = new URL(checkoutUrl(checkout, '?utm_source=meta&utm_content=Tric%C3%B4+3D&utm_content=b'))
@@ -23,12 +24,31 @@ test('Pixel fica inativo com ID vazio ou inválido', () => {
 })
 
 test('os cinco CTAs apontam para o mesmo checkout e as imagens existem em WebP', async () => {
-  const html = await readFile(new URL('../public/index.html', import.meta.url), 'utf8')
-  const ctas = [...html.matchAll(/data-buy href="([^"]+)"/g)]
+  const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8')
+  const ctas = [...html.matchAll(/data-buy="[^"]+" href="([^"]+)"/g)]
   assert.equal(ctas.length, 5)
   for (const [, href] of ctas) assert.equal(href, checkout)
   for (const [, src] of html.matchAll(/<img src="(\.\/images\/[^"]+)"/g)) {
-    const asset = await readFile(new URL('../public/' + src, import.meta.url))
+    const asset = await readFile(new URL('../dist/' + src, import.meta.url))
     assert.equal(asset.toString('ascii', 8, 12), 'WEBP')
   }
+})
+
+test('repassa fbclid e os parâmetros principais de campanha', () => {
+  const campaign = '?fbclid=ABC&utm_source=ig&utm_medium=cpc&utm_campaign=natal&utm_content=video&utm_term=stl'
+  assert.equal(new URL(checkoutUrl(checkout, campaign)).search, campaign)
+})
+
+test('SEO inicial inclui URL canônica, oferta em BRL e FAQ completo', async () => {
+  const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8')
+  const json = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])
+  assert.equal(json['@type'], 'Product')
+  assert.equal(json.url, product.url)
+  assert.equal(json.brand.name, 'STL BOX')
+  assert.equal(json.offers.price, '29.90')
+  assert.equal(json.offers.priceCurrency, 'BRL')
+  assert.equal(json.offers.url, checkout)
+  assert.equal((html.match(/<h1>/g) ?? []).length, 1)
+  assert.equal((html.match(/<details>/g) ?? []).length, 13)
+  assert.ok(html.includes(`rel="canonical" href="${product.url}"`))
 })
