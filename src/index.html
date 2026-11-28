@@ -9,24 +9,24 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="{{brand}}">
-<meta property="og:title" content="{{name}}">
-<meta property="og:description" content="{{description}}">
+<meta property="og:title" content="{{socialTitle}}">
+<meta property="og:description" content="{{socialDescription}}">
 <meta property="og:url" content="{{url}}">
-<meta property="og:image" content="{{url}}images/social-v3.jpg">
+<meta property="og:image" content="{{url}}{{socialImage}}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Capa oficial da coleção Natal com Jesus 3D — Edição Tricotada">
+<meta property="og:image:alt" content="Prévia artística de Jesus, Papai Noel e presépio com textura tricotada">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{name}}">
-<meta name="twitter:description" content="{{description}}">
-<meta name="twitter:image" content="{{url}}images/social-v3.jpg">
-<meta name="twitter:image:alt" content="Capa oficial da coleção Natal com Jesus 3D">
+<meta name="twitter:title" content="{{socialTitle}}">
+<meta name="twitter:description" content="{{socialDescription}}">
+<meta name="twitter:image" content="{{url}}{{socialImage}}">
+<meta name="twitter:image:alt" content="Prévia artística da coleção tricotada">
 <meta name="robots" content="{{robots}}">
 <meta name="meta-pixel-id" content="">
 <link rel="icon" href="/favicon.webp" type="image/webp">
 <link rel="stylesheet" href="./style.css">
 <script type="module" src="./site.js"></script>
-<title>Natal com Jesus 3D | 48 Arquivos STL Tricotados</title>
+<title>{{title}}</title>
 <script type="application/ld+json">{{schema}}</script>
 </head>
 <body>
@@ -45,20 +45,23 @@
         <h1>Imprima o encanto do Natal em 3D com uma textura que <em>parece crochê</em>.</h1>
       </div>
       <figure class="hero-photo">
-        <img src="./images/hero-natal-tricotado.webp"
+        <picture>
+          <source type="image/avif" srcset="./images/hero-natal-tricotado-480.avif 480w, ./images/hero-natal-tricotado-672.avif 672w, ./images/hero-natal-tricotado-768.avif 768w, ./images/hero-natal-tricotado-1152.avif 1152w, ./images/hero-natal-tricotado-1536.avif 1536w" sizes="(min-width: 80rem) 640px, (min-width: 56rem) calc(54vw - 42px), (min-width: 44rem) 620px, calc(100vw - 32px)">
+          <img src="./images/hero-natal-tricotado.webp"
           srcset="./images/hero-natal-tricotado-480.webp 480w, ./images/hero-natal-tricotado-768.webp 768w, ./images/hero-natal-tricotado-1152.webp 1152w, ./images/hero-natal-tricotado.webp 1536w"
-          sizes="(min-width: 80rem) 560px, (min-width: 56rem) 45vw, (min-width: 44rem) 620px, calc(100vw - 32px)"
+          sizes="(min-width: 80rem) 640px, (min-width: 56rem) calc(54vw - 42px), (min-width: 44rem) 620px, calc(100vw - 32px)"
           width="1536" height="1024" fetchpriority="high" loading="eager"
           alt="Jesus, Papai Noel e presépio com aparência de crochê, com um detalhe ampliado dos pontos em relevo">
-        <figcaption><span class="hero-image-badge">{{files}} ARQUIVOS STL</span><span class="hero-image-note">Prévia artística da coleção tricotada</span></figcaption>
+        </picture>
+        <figcaption class="hero-image-note">Prévia artística da coleção tricotada.</figcaption>
       </figure>
       <div class="hero-copy">
-        <p class="lead">Receba {{files}} arquivos STL de Jesus, presépios e personagens natalinos com aparência artesanal de tricô e crochê para imprimir, decorar, presentear e vender neste Natal, sem precisar modelar nada do zero.</p>
+        <p class="lead">Receba {{files}} arquivos STL de Jesus, presépios e personagens natalinos com aparência artesanal de tricô e crochê para imprimir, decorar e presentear neste Natal, sem precisar modelar nada do zero.</p>
         <ul class="hero-benefits">
           <li>{{files}} arquivos STL</li>
           <li>Textura tricotada em relevo</li>
-          <li>Imprima para vender ou presentear</li>
-          <li>Acesso digital imediato</li>
+          <li>Imprima para decorar ou presentear</li>
+          <li>Acesso após a confirmação do pagamento</li>
         </ul>
         <div class="buy-row">
           <div class="hero-price"><strong>{{displayPrice}}</strong><p>Pagamento único. Sem mensalidades.</p></div>
@@ -78,32 +81,32 @@
       </div>
       <div class="gallery" id="modelos">
         <a href="/images/colecao/Boneco%20de%20Jesus%20em%20Tric%C3%B4%20Natalino.webp" data-gallery aria-labelledby="modelo-1">
-          <img src="/images/colecao/Boneco%20de%20Jesus%20em%20Tric%C3%B4%20Natalino.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Jesus com túnica clara e faixa vermelha sobre uma base de madeira">
+          <img src="/images/colecao/miniaturas/Boneco%20de%20Jesus%20em%20Tric%C3%B4%20Natalino-480.webp" srcset="/images/colecao/miniaturas/Boneco%20de%20Jesus%20em%20Tric%C3%B4%20Natalino-480.webp 480w, /images/colecao/miniaturas/Boneco%20de%20Jesus%20em%20Tric%C3%B4%20Natalino-720.webp 720w, /images/colecao/Boneco%20de%20Jesus%20em%20Tric%C3%B4%20Natalino.webp 1254w" sizes="(min-width: 74rem) 345px, (min-width: 48rem) 31vw, calc(83vw - 32px)" width="1254" height="1254" loading="lazy" decoding="async" alt="Jesus com túnica clara e faixa vermelha sobre uma base de madeira">
           <span id="modelo-1" class="gallery-name">Jesus Tricotado</span>
           <span class="card-view" aria-hidden="true">+</span>
         </a>
         <a href="/images/colecao/Pres%C3%A9pio%20Natalino%20em%20Textura%20de%20Tric%C3%B4%20%281%29.webp" data-gallery aria-labelledby="modelo-2">
-          <img src="/images/colecao/Pres%C3%A9pio%20Natalino%20em%20Textura%20de%20Tric%C3%B4%20%281%29.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Maria, José e Menino Jesus sob um arco tricotado com estrela">
+          <img src="/images/colecao/miniaturas/Pres%C3%A9pio%20Natalino%20em%20Textura%20de%20Tric%C3%B4%20%281%29-480.webp" srcset="/images/colecao/miniaturas/Pres%C3%A9pio%20Natalino%20em%20Textura%20de%20Tric%C3%B4%20%281%29-480.webp 480w, /images/colecao/miniaturas/Pres%C3%A9pio%20Natalino%20em%20Textura%20de%20Tric%C3%B4%20%281%29-720.webp 720w, /images/colecao/Pres%C3%A9pio%20Natalino%20em%20Textura%20de%20Tric%C3%B4%20%281%29.webp 1254w" sizes="(min-width: 74rem) 345px, (min-width: 48rem) 31vw, calc(83vw - 32px)" width="1254" height="1254" loading="lazy" decoding="async" alt="Maria, José e Menino Jesus sob um arco tricotado com estrela">
           <span id="modelo-2" class="gallery-name">Sagrada Família Tricotada</span>
           <span class="card-view" aria-hidden="true">+</span>
         </a>
         <a href="/images/colecao/Papai%20Noel%20de%20Croch%C3%AA%20na%20Floresta%20Natalina.webp" data-gallery aria-labelledby="modelo-3">
-          <img src="/images/colecao/Papai%20Noel%20de%20Croch%C3%AA%20na%20Floresta%20Natalina.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Papai Noel com gorro vermelho e barba branca com pontos em relevo">
+          <img src="/images/colecao/miniaturas/Papai%20Noel%20de%20Croch%C3%AA%20na%20Floresta%20Natalina-480.webp" srcset="/images/colecao/miniaturas/Papai%20Noel%20de%20Croch%C3%AA%20na%20Floresta%20Natalina-480.webp 480w, /images/colecao/miniaturas/Papai%20Noel%20de%20Croch%C3%AA%20na%20Floresta%20Natalina-720.webp 720w, /images/colecao/Papai%20Noel%20de%20Croch%C3%AA%20na%20Floresta%20Natalina.webp 1254w" sizes="(min-width: 74rem) 345px, (min-width: 48rem) 31vw, calc(83vw - 32px)" width="1254" height="1254" loading="lazy" decoding="async" alt="Papai Noel com gorro vermelho e barba branca com pontos em relevo">
           <span id="modelo-3" class="gallery-name">Papai Noel Tricotado</span>
           <span class="card-view" aria-hidden="true">+</span>
         </a>
         <a href="/images/colecao/Pres%C3%A9pio%20de%20Croch%C3%AA%20em%20Tons%20Naturais.webp" data-gallery aria-labelledby="modelo-4">
-          <img src="/images/colecao/Pres%C3%A9pio%20de%20Croch%C3%AA%20em%20Tons%20Naturais.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Maria, José, Menino Jesus, ovelha e burro sob um telhado triangular">
+          <img src="/images/colecao/miniaturas/Pres%C3%A9pio%20de%20Croch%C3%AA%20em%20Tons%20Naturais-480.webp" srcset="/images/colecao/miniaturas/Pres%C3%A9pio%20de%20Croch%C3%AA%20em%20Tons%20Naturais-480.webp 480w, /images/colecao/miniaturas/Pres%C3%A9pio%20de%20Croch%C3%AA%20em%20Tons%20Naturais-720.webp 720w, /images/colecao/Pres%C3%A9pio%20de%20Croch%C3%AA%20em%20Tons%20Naturais.webp 1254w" sizes="(min-width: 74rem) 345px, (min-width: 48rem) 31vw, calc(83vw - 32px)" width="1254" height="1254" loading="lazy" decoding="async" alt="Maria, José, Menino Jesus, ovelha e burro sob um telhado triangular">
           <span id="modelo-4" class="gallery-name">Presépio Tricotado</span>
           <span class="card-view" aria-hidden="true">+</span>
         </a>
         <a href="/images/colecao/Rena%20de%20Croch%C3%AA%20no%20Est%C3%BAdio%20Natalino.webp" data-gallery aria-labelledby="modelo-5">
-          <img src="/images/colecao/Rena%20de%20Croch%C3%AA%20no%20Est%C3%BAdio%20Natalino.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Rena com cachecol vermelho e chifres tricotados sobre uma base de madeira">
+          <img src="/images/colecao/miniaturas/Rena%20de%20Croch%C3%AA%20no%20Est%C3%BAdio%20Natalino-480.webp" srcset="/images/colecao/miniaturas/Rena%20de%20Croch%C3%AA%20no%20Est%C3%BAdio%20Natalino-480.webp 480w, /images/colecao/miniaturas/Rena%20de%20Croch%C3%AA%20no%20Est%C3%BAdio%20Natalino-720.webp 720w, /images/colecao/Rena%20de%20Croch%C3%AA%20no%20Est%C3%BAdio%20Natalino.webp 1254w" sizes="(min-width: 74rem) 345px, (min-width: 48rem) 31vw, calc(83vw - 32px)" width="1254" height="1254" loading="lazy" decoding="async" alt="Rena com cachecol vermelho e chifres tricotados sobre uma base de madeira">
           <span id="modelo-5" class="gallery-name">Rena Tricotada</span>
           <span class="card-view" aria-hidden="true">+</span>
         </a>
         <a href="/images/colecao/Boneco%20de%20Neve%20em%20Croch%C3%AA%20Festivo.webp" data-gallery aria-labelledby="modelo-6">
-          <img src="/images/colecao/Boneco%20de%20Neve%20em%20Croch%C3%AA%20Festivo.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Boneco de neve com gorro vermelho e braços de galhos sobre uma base de madeira">
+          <img src="/images/colecao/miniaturas/Boneco%20de%20Neve%20em%20Croch%C3%AA%20Festivo-480.webp" srcset="/images/colecao/miniaturas/Boneco%20de%20Neve%20em%20Croch%C3%AA%20Festivo-480.webp 480w, /images/colecao/miniaturas/Boneco%20de%20Neve%20em%20Croch%C3%AA%20Festivo-720.webp 720w, /images/colecao/Boneco%20de%20Neve%20em%20Croch%C3%AA%20Festivo.webp 1254w" sizes="(min-width: 74rem) 345px, (min-width: 48rem) 31vw, calc(83vw - 32px)" width="1254" height="1254" loading="lazy" decoding="async" alt="Boneco de neve com gorro vermelho e braços de galhos sobre uma base de madeira">
           <span id="modelo-6" class="gallery-name">Boneco de Neve Tricotado</span>
           <span class="card-view" aria-hidden="true">+</span>
         </a>
@@ -138,7 +141,7 @@
       <ul class="texture-benefits">
         <li><span aria-hidden="true">✓</span> Textura de tricô e crochê em relevo.</li>
         <li><span aria-hidden="true">✓</span> Visual artesanal e cheio de personalidade.</li>
-        <li><span aria-hidden="true">✓</span> Peças diferenciadas para presentear ou vender.</li>
+        <li><span aria-hidden="true">✓</span> Peças diferenciadas para decorar ou presentear.</li>
         <li><span aria-hidden="true">✓</span> Sem precisar modelar do zero.</li>
       </ul>
     </div>
@@ -169,8 +172,8 @@
         </article>
         <article>
           <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 10V7l2-3h12l2 3v3M4 10a2 2 0 1 0 4 0 2 2 0 1 0 4 0 2 2 0 1 0 4 0 2 2 0 1 0 4 0M5 12v8h14v-8M9 20v-5h6v5M4 8h16"/></svg></span>
-          <h3>Renove seu catálogo</h3>
-          <p>Explore novas possibilidades de produtos para comercializar neste Natal.</p>
+          <h3>Renove seus projetos</h3>
+          <p>Explore novas possibilidades de peças para criar neste Natal.</p>
         </article>
       </div>
     </div>
@@ -187,8 +190,8 @@
         <article>
           <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 10V7l2-3h12l2 3v3M4 10a2 2 0 1 0 4 0 2 2 0 1 0 4 0 2 2 0 1 0 4 0 2 2 0 1 0 4 0M5 12v8h14v-8M9 20v-5h6v5M4 8h16"/></svg></span>
           <div>
-            <h3>Quem imprime para vender</h3>
-            <p>Amplie seu catálogo natalino com peças de aparência artesanal e visual diferenciado.</p>
+            <h3>Quem cria coleções próprias</h3>
+            <p>Amplie sua coleção natalina com peças de aparência artesanal e visual diferenciado.</p>
           </div>
         </article>
         <article>
@@ -268,7 +271,7 @@
           <li><span aria-hidden="true">✓</span> {{files}} arquivos digitais em formato STL.</li>
           <li><span aria-hidden="true">✓</span> Modelos de Jesus, presépios e personagens natalinos.</li>
           <li><span aria-hidden="true">✓</span> Texturas de tricô e crochê em relevo.</li>
-          <li><span aria-hidden="true">✓</span> Modelos para decorar, presentear ou vender.</li>
+          <li><span aria-hidden="true">✓</span> Modelos para decorar e presentear.</li>
           <li><span aria-hidden="true">✓</span> Acesso digital após a confirmação do pagamento.</li>
         </ul>
         <p class="offer-price-label">Leve a coleção completa por apenas</p>

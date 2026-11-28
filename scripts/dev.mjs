@@ -1,6 +1,8 @@
 import { spawn } from 'node:child_process'
 import { parseArgs } from 'node:util'
-import './build.mjs'
+
+process.env.VERCEL_ENV ??= 'development'
+await import('./build.mjs')
 
 const { values } = parseArgs({ options: {
   host: { type: 'string', default: '127.0.0.1' },

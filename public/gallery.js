@@ -80,7 +80,11 @@ if (typeof dialog.showModal === 'function') {
   dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close())
   dialog.querySelector('[data-prev]').addEventListener('click', () => showImage(current - 1))
   dialog.querySelector('[data-next]').addEventListener('click', () => showImage(current + 1))
-  dialog.addEventListener('close', () => opener?.focus())
+  dialog.addEventListener('close', () => {
+    if (document.activeElement === document.body || dialog.contains(document.activeElement)) {
+      opener?.focus({ preventScroll: true })
+    }
+  })
   dialog.addEventListener('click', (event) => {
     if (event.target === imagePanel) dialog.close()
     if (event.target !== dialog) return

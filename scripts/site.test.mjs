@@ -16,6 +16,7 @@ test('encaminha UTMs inclusive espaços e valores repetidos', () => {
 test('mantém os parâmetros próprios do checkout e filtra os demais', () => {
   assert.equal(checkoutUrl(checkout + '?coupon=1', '?email=privado&next=https://example.com'), checkout + '?coupon=1')
   assert.equal(checkoutUrl(checkout, ''), checkout)
+  assert.equal(checkoutUrl(checkout + '?src=oferta', '?src=campanha&utm_medium=cpc'), checkout + '?src=oferta&utm_medium=cpc')
 })
 
 test('Pixel fica inativo com ID vazio ou inválido', () => {
@@ -35,7 +36,7 @@ test('os cinco CTAs apontam para o mesmo checkout e as imagens existem em WebP',
 })
 
 test('repassa fbclid e os parâmetros principais de campanha', () => {
-  const campaign = '?fbclid=ABC&utm_source=ig&utm_medium=cpc&utm_campaign=natal&utm_content=video&utm_term=stl'
+  const campaign = '?src=anuncio&fbclid=ABC&utm_source=ig&utm_medium=cpc&utm_campaign=natal&utm_content=video&utm_term=stl'
   assert.equal(new URL(checkoutUrl(checkout, campaign)).search, campaign)
 })
 
@@ -51,4 +52,17 @@ test('SEO inicial inclui URL canônica, oferta em BRL e FAQ completo', async () 
   assert.equal((html.match(/<h1>/g) ?? []).length, 1)
   assert.equal((html.match(/<details name="faq-colecao">/g) ?? []).length, 6)
   assert.ok(html.includes(`rel="canonical" href="${product.url}"`))
+  assert.ok(html.includes(`<title>${product.title}</title>`))
+  assert.ok(html.includes(`property="og:image" content="${new URL(product.socialImage, product.url).href}"`))
+  assert.equal(json.image[0], new URL(product.coverImage, product.url).href)
+  const robots = await readFile(new URL('../dist/robots.txt', import.meta.url), 'utf8')
+  const sitemap = await readFile(new URL('../dist/sitemap.xml', import.meta.url), 'utf8')
+  assert.ok(sitemap.includes(`<loc>${product.url}</loc>`))
+  if (['preview', 'development'].includes(process.env.VERCEL_ENV)) {
+    assert.ok(html.includes('name="robots" content="noindex, nofollow"'))
+    assert.ok(!robots.includes('Sitemap:'))
+  } else {
+    assert.ok(html.includes('name="robots" content="index, follow'))
+    assert.ok(robots.includes(`Sitemap: ${product.url}sitemap.xml`))
+  }
 })

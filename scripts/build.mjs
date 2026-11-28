@@ -10,7 +10,7 @@ const schema = {
   name: product.name,
   description: product.description,
   brand: { '@type': 'Brand', name: product.brand },
-  image: [product.url + 'images/social-v3.jpg'],
+  image: [new URL(product.coverImage, product.url).href],
   url: product.url,
   offers: {
     '@type': 'Offer', url: product.checkout, price: product.price,

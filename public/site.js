@@ -23,6 +23,7 @@ for (const link of document.querySelectorAll('[data-buy]')) {
 const sticky = document.querySelector('.mobile-buy')
 const heroBuy = document.querySelector('[data-buy="hero"]')
 const bottom = document.querySelector('footer')
+const lightbox = document.querySelector('#lightbox')
 const purchaseSections = [...document.querySelectorAll('#oferta, #faq')]
 const viewport = window.visualViewport
 let scrollFrame
@@ -34,7 +35,7 @@ function updateSticky() {
     const bounds = section.getBoundingClientRect()
     return bounds.bottom > offset && bounds.top < offset + height
   })
-  sticky.hidden = (viewport?.scale ?? 1) > 1.02 || height < 300 ||
+  sticky.hidden = lightbox.open || (viewport?.scale ?? 1) > 1.02 || height < 300 ||
     heroBuy.getBoundingClientRect().bottom > offset || purchaseSectionVisible ||
     bottom.getBoundingClientRect().top < offset + height
 }
@@ -46,6 +47,7 @@ window.addEventListener('resize', scheduleSticky)
 window.addEventListener('pageshow', scheduleSticky)
 viewport?.addEventListener('resize', scheduleSticky)
 viewport?.addEventListener('scroll', scheduleSticky)
+new MutationObserver(scheduleSticky).observe(lightbox, { attributes: true, attributeFilter: ['open'] })
 updateSticky()
 
 const showroom = document.querySelector('#galeria')

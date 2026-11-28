@@ -7,5 +7,10 @@ export const product = {
   files: 48,
   url: 'https://stlbox.vercel.app/',
   checkout: 'https://pay.cakto.com.br/fvoyb27_1383769',
-  description: 'Imprima Jesus, presépios e personagens natalinos com aparência de crochê. Conheça a coleção de 48 arquivos STL por R$ 29,90.',
+  title: 'Arquivos STL de Natal Tricotado | Natal com Jesus 3D',
+  description: 'Conheça 48 arquivos STL de Jesus, presépios e personagens natalinos com textura de crochê para impressão 3D. Acesso digital por R$ 29,90.',
+  socialTitle: 'Natal com Jesus 3D — Edição Tricotada | STL BOX',
+  socialDescription: '48 arquivos STL de Jesus, presépios e personagens natalinos com aparência artesanal de tricô e crochê.',
+  socialImage: 'images/social-colecao.jpg',
+  coverImage: 'images/capa-640-v2.webp',
 }

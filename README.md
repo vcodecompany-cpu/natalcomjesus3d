@@ -20,11 +20,11 @@ A área técnica em `scripts/technical.mjs` aceita sessões de fatiamento verifi
 
 ## Checkout e rastreamento
 
-Os CTAs usam o link Cakto centralizado e encaminham `utm_*` e `fbclid` recebidos na URL. A página não armazena os parâmetros em cookies ou armazenamento local. O código do Meta Pixel e seus eventos de marketing ficam inativos enquanto o ID estiver vazio ou o consentimento não for sinalizado. Para habilitar, coloque o ID real na meta tag `meta-pixel-id` e conecte a plataforma de consentimento ao evento `stl:marketing-consent` na janela após a autorização. A integração dispara `PageView` e `ViewContent` uma vez por página e `InitiateCheckout` ao acionar um CTA, com a seção em `cta_section`. Registre `Purchase` na integração que confirma a compra.
+Os CTAs usam o link Cakto centralizado e encaminham `utm_*`, `fbclid` e `src` recebidos na URL, preservando parâmetros já definidos no checkout. A página não armazena os parâmetros em cookies ou armazenamento local. O código do Meta Pixel e seus eventos de marketing ficam inativos enquanto o ID estiver vazio ou o consentimento não for sinalizado. Para habilitar, coloque o ID real na meta tag `meta-pixel-id` e conecte a plataforma de consentimento ao evento `stl:marketing-consent` na janela após a autorização. A integração dispara `PageView` e `ViewContent` uma vez por página e `InitiateCheckout` ao acionar um CTA, com a seção em `cta_section`. Registre `Purchase` na integração que confirma a compra.
 
 ## Vercel e indexação
 
-A configuração `vercel.json` define o build, a saída `dist/` e o cache dos assets em `/images/`. A integração Git da Vercel pode gerar um Preview para a branch `feat/landing-page-v3`. Valide-o antes de aprovar o merge na branch de produção. Builds com `VERCEL_ENV=preview` ou `development` recebem `noindex, nofollow` no HTML.
+A configuração `vercel.json` define o build, a saída `dist/` e o cache dos assets em `/images/`. A integração Git da Vercel gera um Preview para branches de revisão. Valide-o antes de aprovar o merge na branch de produção. Builds com `VERCEL_ENV=preview` ou `development` recebem `noindex, nofollow` no HTML.
 
 Após a publicação, confira se a URL canônica e a imagem social respondem no domínio principal. Verifique a propriedade de prefixo `https://stlbox.vercel.app/` no Google Search Console e envie `https://stlbox.vercel.app/sitemap.xml`. A verificação depende do acesso à propriedade.
 
