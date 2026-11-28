@@ -14,7 +14,7 @@ A página é montada a partir de `src/index.html`. Preço, checkout, contagem de
 
 ## Imagens e dados reais
 
-As imagens atuais são ilustrações de referência. Troque-as pelos renders autorizados ou por fotos de peças impressas e atualize as legendas, textos alternativos, dimensões e variantes responsivas. As imagens comparativas ilustram superfícies distintas. Um slider de sobreposição faz sentido quando houver duas imagens reais enquadradas da mesma maneira.
+A capa promocional veio da oferta oficial da STL BOX no checkout Cakto. A galeria e as imagens de textura usam ilustrações de referência. Troque-as pelos renders autorizados ou por fotos de peças impressas e atualize as legendas, textos alternativos, dimensões e variantes responsivas. As imagens comparativas ilustram superfícies distintas. Um slider de sobreposição faz sentido quando houver duas imagens reais enquadradas da mesma maneira.
 
 A área técnica em `scripts/technical.mjs` aceita sessões de fatiamento verificadas. Registre modelo, captura real, dimensões, impressora, material, altura de camada, perfil, estimativa de tempo e filamento, suportes e quantidade por mesa. Sem sessões validadas, a página mostra as instruções de fatiamento.
 

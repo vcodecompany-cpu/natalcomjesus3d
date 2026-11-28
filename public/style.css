@@ -112,8 +112,8 @@ html{scroll-padding-bottom:5.5rem}
 .hero-heading{grid-area:headline}
 .hero-heading .eyebrow{font-size:clamp(.725rem,2.6vw,.875rem);margin-bottom:.55rem}
 .hero h1{font-size:clamp(2.45rem,7vw,5.35rem);text-wrap:balance}
-.hero-photo{grid-area:photo;border-radius:9rem 9rem .75rem .75rem;max-height:33rem;min-width:0}
-.hero-photo img{aspect-ratio:1.17;object-fit:cover;object-position:center 46%}
+.hero-photo{grid-area:photo;border-radius:.85rem;min-width:0;outline:1px dashed #e8ba6770;outline-offset:4px}
+.hero-photo img{aspect-ratio:1;object-fit:contain}
 .hero-copy{grid-area:copy}
 .hero .lead{margin:0 0 .75rem}
 .hero-facts{display:flex;flex-wrap:wrap;gap:.35rem .6rem;list-style:none;padding:0;margin:0 0 1rem}
@@ -164,8 +164,7 @@ dialog img{touch-action:pan-y pinch-zoom}
 .technical-run dd{margin:0}
 @media(max-width:47.99rem){
   .top{position:relative}
-  .hero-photo{max-height:min(70vw,24rem)}
-  .hero-photo img{aspect-ratio:1.4;object-position:center 10%}
+  .hero-photo{width:min(100%,31rem);justify-self:center}
   .comparison figcaption{font-size:.93rem}
 }
 @media(min-width:48rem){
@@ -175,7 +174,6 @@ dialog img{touch-action:pan-y pinch-zoom}
   .hero-grid{grid-template-columns:1.07fr 1fr;grid-template-areas:"headline photo" "copy photo";gap:1.25rem clamp(1.5rem,5vw,4rem)}
   .hero-heading{align-self:end}
   .hero-copy{align-self:start}
-  .hero-photo img{aspect-ratio:1.02}
   .benefits,.workflow{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem 2rem}
 }
 @media(min-width:62rem){
@@ -185,5 +183,5 @@ dialog img{touch-action:pan-y pinch-zoom}
 }
 @media(max-width:47.99rem) and (max-height:440px) and (orientation:landscape){
   .mobile-buy{display:none}
-  .hero-photo{max-height:18rem}
+  .hero-photo{max-width:24rem;justify-self:center}
 }
