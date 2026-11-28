@@ -46,7 +46,10 @@
         <h1>Parece crochê, mas saiu de uma <em>impressora 3D!</em></h1>
       </div>
       <figure class="hero-photo">
-        <img src="./images/capa-640-v2.webp" srcset="./images/capa-360-v2.webp 360w, ./images/capa-640-v2.webp 640w, ./images/capa-768-v2.webp 768w" sizes="(min-width: 75rem) 535px, (min-width: 48rem) 45vw, calc(100vw - 32px)" width="640" height="640" fetchpriority="high" alt="Capa Natal com Jesus 3D, Edição Tricotada, com Jesus e Papai Noel em estilo artesanal e selo de 48 arquivos STL">
+        <picture>
+          <source type="image/avif" srcset="./images/capa-360-v2.avif 360w, ./images/capa-672-v2.avif 672w, ./images/capa-768-v2.avif 768w" sizes="(min-width: 75rem) 535px, (min-width: 48rem) 45vw, calc(100vw - 32px)">
+          <img src="./images/capa-640-v2.webp" srcset="./images/capa-360-v2.webp 360w, ./images/capa-640-v2.webp 640w, ./images/capa-768-v2.webp 768w" sizes="(min-width: 75rem) 535px, (min-width: 48rem) 45vw, calc(100vw - 32px)" width="640" height="640" fetchpriority="high" alt="Capa Natal com Jesus 3D, Edição Tricotada, com Jesus e Papai Noel em estilo artesanal e selo de 48 arquivos STL">
+        </picture>
         <figcaption>Arte promocional ilustrativa</figcaption>
       </figure>
       <div class="hero-copy">
@@ -98,12 +101,12 @@
         <button type="button" data-filter="natalinos" aria-pressed="false">Natalinos</button>
       </div>
       <div class="gallery">
-        <a href="./images/jesus.webp" data-gallery="cristaos"><img src="./images/jesus.webp" srcset="./images/jesus-320-v2.webp 320w, ./images/jesus.webp 512w" sizes="(min-width: 75rem) 380px, (min-width: 48rem) 31vw, 46vw" width="512" height="512" loading="lazy" alt=""><span>Jesus Tricotado</span></a>
-        <a href="./images/familia.webp" data-gallery="cristaos"><img src="./images/familia.webp" srcset="./images/familia-240-v2.webp 240w, ./images/familia.webp 512w" sizes="(min-width: 75rem) 380px, (min-width: 48rem) 31vw, 46vw" width="512" height="512" loading="lazy" alt=""><span>Sagrada Família e presépio</span></a>
-        <a href="./images/menino.webp" data-gallery="cristaos"><img src="./images/menino.webp" srcset="./images/menino-240-v2.webp 240w, ./images/menino.webp 512w" sizes="(min-width: 75rem) 380px, (min-width: 48rem) 31vw, 46vw" width="512" height="512" loading="lazy" alt=""><span>Menino Jesus Tricotado</span></a>
-        <a href="./images/noel.webp" data-gallery="natalinos"><img src="./images/noel.webp" srcset="./images/noel-240-v2.webp 240w, ./images/noel.webp 512w" sizes="(min-width: 75rem) 380px, (min-width: 48rem) 31vw, 46vw" width="512" height="512" loading="lazy" alt=""><span>Papai Noel Tricotado</span></a>
-        <a href="./images/rena.webp" data-gallery="natalinos"><img src="./images/rena.webp" srcset="./images/rena-240-v2.webp 240w, ./images/rena.webp 512w" sizes="(min-width: 75rem) 380px, (min-width: 48rem) 31vw, 46vw" width="512" height="512" loading="lazy" alt=""><span>Rena e Boneco de Neve</span></a>
-        <a href="./images/arvores.webp" data-gallery="natalinos"><img src="./images/arvores.webp" srcset="./images/arvores-240-v2.webp 240w, ./images/arvores.webp 512w" sizes="(min-width: 75rem) 380px, (min-width: 48rem) 31vw, 46vw" width="512" height="512" loading="lazy" alt=""><span>Árvores de Natal</span></a>
+        <a href="./images/jesus.webp" data-gallery="cristaos" aria-labelledby="modelo-jesus"><img src="./images/jesus.webp" srcset="./images/jesus-320-v2.webp 320w, ./images/jesus.webp 512w" sizes="(min-width: 75rem) 380px, (min-width: 48rem) 31vw, 46vw" width="512" height="512" loading="lazy" alt="Figura de Jesus em creme e vermelho sobre uma base de madeira"><span id="modelo-jesus">Jesus Tricotado</span></a>
+        <a href="./images/familia.webp" data-gallery="cristaos" aria-labelledby="modelo-familia"><img src="./images/familia.webp" srcset="./images/familia-240-v2.webp 240w, ./images/familia.webp 512w" sizes="(min-width: 75rem) 380px, (min-width: 48rem) 31vw, 46vw" width="512" height="512" loading="lazy" alt="Maria e José ao lado do Menino Jesus no presépio"><span id="modelo-familia">Sagrada Família e presépio</span></a>
+        <a href="./images/menino.webp" data-gallery="cristaos" aria-labelledby="modelo-menino"><img src="./images/menino.webp" srcset="./images/menino-240-v2.webp 240w, ./images/menino.webp 512w" sizes="(min-width: 75rem) 380px, (min-width: 48rem) 31vw, 46vw" width="512" height="512" loading="lazy" alt="Menino Jesus aconchegado em uma manjedoura com aparência tricotada"><span id="modelo-menino">Menino Jesus Tricotado</span></a>
+        <a href="./images/noel.webp" data-gallery="natalinos" aria-labelledby="modelo-noel"><img src="./images/noel.webp" srcset="./images/noel-240-v2.webp 240w, ./images/noel.webp 512w" sizes="(min-width: 75rem) 380px, (min-width: 48rem) 31vw, 46vw" width="512" height="512" loading="lazy" alt="Papai Noel com gorro vermelho e barba creme em relevo"><span id="modelo-noel">Papai Noel Tricotado</span></a>
+        <a href="./images/rena.webp" data-gallery="natalinos" aria-labelledby="modelo-rena"><img src="./images/rena.webp" srcset="./images/rena-240-v2.webp 240w, ./images/rena.webp 512w" sizes="(min-width: 75rem) 380px, (min-width: 48rem) 31vw, 46vw" width="512" height="512" loading="lazy" alt="Rena e boneco de neve com cachecóis vermelhos"><span id="modelo-rena">Rena e Boneco de Neve</span></a>
+        <a href="./images/arvores.webp" data-gallery="natalinos" aria-labelledby="modelo-arvores"><img src="./images/arvores.webp" srcset="./images/arvores-240-v2.webp 240w, ./images/arvores.webp 512w" sizes="(min-width: 75rem) 380px, (min-width: 48rem) 31vw, 46vw" width="512" height="512" loading="lazy" alt="Três árvores de Natal verdes com estrelas douradas"><span id="modelo-arvores">Árvores de Natal</span></a>
       </div>
       <p class="gallery-note">A coleção também reúne a Cena do Nascimento de Jesus e outros personagens natalinos. São {{files}} arquivos STL, incluindo partes de um mesmo modelo.</p>
     </div>
