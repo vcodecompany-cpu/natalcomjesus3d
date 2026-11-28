@@ -153,9 +153,15 @@ footer{background:#f2dfbd;padding-block:1rem calc(1rem + env(safe-area-inset-bot
 .foot p,.foot small{font-size:.84rem;color:var(--muted)}
 .foot>a:not(.cta){display:inline-flex;align-items:center;min-height:44px}
 .mobile-buy{position:fixed;z-index:4;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;gap:.5rem;background:#102e23;color:var(--cream);border-top:1px solid #d7ab5b;box-shadow:0 -4px 20px #20150f44;padding:.45rem max(1rem,env(safe-area-inset-right)) calc(.45rem + env(safe-area-inset-bottom,0px)) max(1rem,env(safe-area-inset-left))}
-.mobile-buy small,.mobile-buy strong{display:block;line-height:1.2}
-.mobile-buy small{font-size:.76rem}
-.mobile-buy strong{color:var(--gold);font-size:1.12rem}
+.mobile-buy strong{color:var(--gold);font-size:clamp(1.15rem,5vw,1.4rem);line-height:1.2;white-space:nowrap}
+.mobile-buy .cta{gap:.35rem;background:#c51d34}
+.mobile-buy .cta:hover{background:#a91429}
+.mobile-buy .cta span{font-size:1rem}
+.mobile-buy :focus-visible{outline-color:#ffda83}
+@media(max-width:47.99rem){
+  .top-inner{min-height:2.65rem;justify-content:center;text-align:center}
+  .top .cta{display:none}
+}
 dialog{width:min(calc(100% - 1rem),38rem);max-height:calc(100% - 1rem);max-height:calc(100dvh - 1rem);padding:.7rem;border:1px solid #d8ad77;border-radius:.85rem;background:#fff8eb;color:var(--ink)}
 dialog::backdrop{background:#17130eea}
 .dialog-top,.dialog-controls,.dialog-nav{display:flex;align-items:center;justify-content:space-between;gap:.35rem}
