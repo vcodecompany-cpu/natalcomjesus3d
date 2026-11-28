@@ -4,27 +4,31 @@ const indicators = document.querySelector('.gallery-indicators')
 const dots = [...indicators.querySelectorAll('button')]
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 
-function slideOffset(card) {
-  const left = card.getBoundingClientRect().left - grid.getBoundingClientRect().left + grid.scrollLeft
+function slideOffsets() {
+  const scroll = grid.scrollLeft
   const padding = parseFloat(getComputedStyle(grid).paddingLeft)
-  return Math.max(0, Math.min(left - padding, grid.scrollWidth - grid.clientWidth))
+  const start = grid.getBoundingClientRect().left + padding
+  const max = grid.scrollWidth - grid.clientWidth
+  return gallery.map((card) => Math.max(0, Math.min(card.getBoundingClientRect().left - start + scroll, max)))
 }
 
 let frame
+let activeIndex = 0
 function syncIndicators() {
   frame = undefined
-  const distances = gallery.map((card) => Math.abs(grid.scrollLeft - slideOffset(card)))
-  const active = distances.indexOf(Math.min(...distances))
-  dots.forEach((dot, index) => {
-    if (index === active) dot.setAttribute('aria-current', 'true')
-    else dot.removeAttribute('aria-current')
-  })
+  const scroll = grid.scrollLeft
+  const distances = slideOffsets().map((offset) => Math.abs(scroll - offset))
+  const nextIndex = distances.indexOf(Math.min(...distances))
+  if (nextIndex === activeIndex) return
+  dots[activeIndex].removeAttribute('aria-current')
+  dots[nextIndex].setAttribute('aria-current', 'true')
+  activeIndex = nextIndex
 }
 
 indicators.hidden = false
 dots.forEach((dot, index) => {
   dot.addEventListener('click', () => {
-    grid.scrollTo({ left: slideOffset(gallery[index]), behavior: reducedMotion.matches ? 'auto' : 'smooth' })
+    grid.scrollTo({ left: slideOffsets()[index], behavior: reducedMotion.matches ? 'auto' : 'smooth' })
   })
 })
 grid.addEventListener('scroll', () => {

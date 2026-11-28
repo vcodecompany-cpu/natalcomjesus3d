@@ -26,17 +26,21 @@ const bottom = document.querySelector('footer')
 const lightbox = document.querySelector('#lightbox')
 const purchaseSections = [...document.querySelectorAll('#oferta, #faq')]
 const viewport = window.visualViewport
+const mobileLayout = matchMedia('(max-width:47.99rem)')
 let scrollFrame
 function updateSticky() {
   scrollFrame = undefined
   const height = viewport?.height ?? window.innerHeight
+  if (!mobileLayout.matches || lightbox.open || (viewport?.scale ?? 1) > 1.02 || height < 300) {
+    sticky.hidden = true
+    return
+  }
   const offset = viewport?.offsetTop ?? 0
   const purchaseSectionVisible = purchaseSections.some((section) => {
     const bounds = section.getBoundingClientRect()
     return bounds.bottom > offset && bounds.top < offset + height
   })
-  sticky.hidden = lightbox.open || (viewport?.scale ?? 1) > 1.02 || height < 300 ||
-    heroBuy.getBoundingClientRect().bottom > offset || purchaseSectionVisible ||
+  sticky.hidden = heroBuy.getBoundingClientRect().bottom > offset || purchaseSectionVisible ||
     bottom.getBoundingClientRect().top < offset + height
 }
 function scheduleSticky() {
