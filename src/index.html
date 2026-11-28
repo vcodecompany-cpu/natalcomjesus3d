@@ -33,8 +33,7 @@
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
 <header class="top">
   <div class="wrap top-inner">
-    <a class="brand" href="#inicio"><span aria-hidden="true">✦</span> Natal com Jesus <b>3D</b><small>STL BOX</small></a>
-    <nav aria-label="Na página"><a href="#galeria">Coleção</a><a href="#vantagens">Vantagens</a><a href="#funcionamento">Como funciona</a><a href="#oferta">Oferta</a></nav>
+    <a class="brand" href="#inicio"><span>Natal com Jesus <b>3D</b></span><small>STL BOX</small></a>
     <a class="cta small" data-buy="header" href="{{checkout}}">Comprar por {{displayPrice}}</a>
   </div>
 </header>
@@ -42,20 +41,29 @@
   <section class="hero campaign" id="inicio">
     <div class="wrap hero-grid">
       <div class="hero-heading">
-        <p class="eyebrow">STL BOX <span aria-hidden="true">✦</span> EDIÇÃO TRICOTADA</p>
-        <h1>Parece crochê, mas saiu de uma <em>impressora 3D!</em></h1>
+        <p class="eyebrow">COLEÇÃO NATALINA <span aria-hidden="true">•</span> {{files}} ARQUIVOS STL</p>
+        <h1>Imprima o encanto do Natal em 3D com uma textura que <em>parece crochê</em>.</h1>
+        <p class="lead">Receba {{files}} arquivos STL de Jesus, presépios e personagens natalinos com aparência artesanal de tricô e crochê para imprimir, decorar e presentear neste Natal, sem precisar modelar do zero.</p>
       </div>
       <figure class="hero-photo">
         <picture>
-          <source type="image/avif" srcset="./images/capa-360-v2.avif 360w, ./images/capa-672-v2.avif 672w, ./images/capa-768-v2.avif 768w" sizes="(min-width: 75rem) 535px, (min-width: 48rem) 45vw, min(100vw - 64px, 280px)">
-          <img src="./images/capa-640-v2.webp" srcset="./images/capa-360-v2.webp 360w, ./images/capa-640-v2.webp 640w, ./images/capa-768-v2.webp 768w" sizes="(min-width: 75rem) 535px, (min-width: 48rem) 45vw, min(100vw - 64px, 280px)" width="640" height="640" fetchpriority="high" alt="Capa Natal com Jesus 3D, Edição Tricotada, com Jesus e Papai Noel em estilo artesanal e selo de 48 arquivos STL">
+          <source type="image/avif" srcset="./images/capa-360-v2.avif 360w, ./images/capa-672-v2.avif 672w, ./images/capa-768-v2.avif 768w" sizes="(min-width: 77rem) 575px, (min-width: 56rem) 45vw, min(100vw - 32px, 620px)">
+          <img src="./images/capa-640-v2.webp" srcset="./images/capa-360-v2.webp 360w, ./images/capa-640-v2.webp 640w, ./images/capa-768-v2.webp 768w" sizes="(min-width: 77rem) 575px, (min-width: 56rem) 45vw, min(100vw - 32px, 620px)" width="640" height="640" fetchpriority="high" alt="Capa Natal com Jesus 3D, Edição Tricotada, com Jesus e Papai Noel em estilo artesanal e selo de 48 arquivos STL">
         </picture>
+        <figcaption class="hero-image-badge">{{files}} ARQUIVOS STL</figcaption>
       </figure>
       <div class="hero-copy">
-        <p class="lead">{{files}} arquivos STL cristãos e natalinos para imprimir peças encantadoras, sem modelar do zero.</p>
-        <p class="features">Textura tricotada <span>·</span> Acesso digital</p>
-        <div class="buy-row"><strong>{{displayPrice}}</strong><a class="cta" data-buy="hero" href="{{checkout}}">Quero meus {{files}} arquivos STL</a></div>
-        <p class="micro">Pagamento único • Garantia de 7 dias</p>
+        <ul class="hero-benefits">
+          <li>{{files}} arquivos STL</li>
+          <li>Textura tricotada em relevo</li>
+          <li>Sem precisar modelar do zero</li>
+          <li>Acesso digital após a compra</li>
+        </ul>
+        <div class="buy-row">
+          <div class="hero-price"><strong>{{displayPrice}}</strong><p>Pagamento único. Sem mensalidades.</p></div>
+          <a class="cta" data-buy="hero" href="{{checkout}}">Quero minha coleção STL</a>
+        </div>
+        <p class="micro">Compra segura • Acesso digital • Garantia de 7 dias</p>
       </div>
     </div>
   </section>
