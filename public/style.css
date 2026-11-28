@@ -83,6 +83,9 @@ a{color:inherit}
   .hero h1{font-size:clamp(3rem,4vw,3.75rem)}
   .hero .cta{max-width:22rem}
 }
+@media(min-width:75rem){
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:2.25rem}
+}
 .showroom{background:radial-gradient(ellipse at 20% 5%,#fffaf0,#f5e2c0 95%)}
 .filters{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1rem}
 .filters button,.outline{min-height:44px;border:1px solid #9b7252;border-radius:999px;color:var(--ink);background:#fffaee;padding:.42rem .72rem;font-weight:700;font-size:.86rem;transition:background .2s,color .2s}
