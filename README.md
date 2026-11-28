@@ -26,7 +26,7 @@ Os CTAs usam o link Cakto centralizado e encaminham `utm_*`, `fbclid` e `src` re
 
 A configuração `vercel.json` define o build, a saída `dist/` e o cache dos assets em `/images/`. A integração Git da Vercel gera um Preview para branches de revisão. Valide-o antes de aprovar o merge na branch de produção. Builds com `VERCEL_ENV=preview` ou `development` recebem `noindex, nofollow` no HTML.
 
-Após a publicação, confira se a URL canônica e a imagem social respondem no domínio principal. Verifique a propriedade de prefixo `https://stlbox.vercel.app/` no Google Search Console e envie `https://stlbox.vercel.app/sitemap.xml`. A verificação depende do acesso à propriedade.
+Após a publicação, confira se a URL canônica e a imagem social respondem no domínio principal. Verifique a propriedade de prefixo `https://stlbox.shop/` no Google Search Console e envie `https://stlbox.shop/sitemap.xml`. A verificação depende do acesso à propriedade.
 
 Antes da publicação, confirme o catálogo com o manifesto dos 48 STL, as licenças de cada modelo, o canal oficial de suporte, os dados do vendedor e os documentos oficiais de termos, privacidade e reembolso.
 
