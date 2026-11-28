@@ -145,11 +145,23 @@ a{color:inherit}
   .texture-media a{aspect-ratio:1.4}
   .texture-media figcaption{text-align:left}
 }
-.advantages{background:#fff8e8}
-.benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem 1rem}
-.benefits article{border-top:1px dashed #a67e55;padding-top:.6rem}
-.benefits article>span{color:#8c1927;font-size:1.35rem;display:block;margin-bottom:.25rem}
-.benefits p,.steps p{font-size:.91rem;color:var(--muted);margin-top:.28rem}
+.advantages{background:#f8f3e9;padding-block:clamp(2.5rem,6vw,5rem)}
+.advantages .wrap{max-width:71rem}
+.advantages .section-head{text-align:center;margin-inline:auto}
+.advantages .section-head .eyebrow{color:#102f24}
+.advantages h2{font:850 clamp(1.375rem,calc(.5rem + 4.4vw),3rem)/1.13 var(--sans);letter-spacing:-.045em}
+.advantages h2 span{color:#102f24}
+.advantages .section-head p:not(.eyebrow){max-width:54ch;margin:.7rem auto 0;color:#68645c;font-size:clamp(1rem,1.5vw,1.125rem);text-wrap:balance}
+.benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:clamp(.65rem,1.7vw,1.4rem)}
+.benefits article{padding:clamp(.75rem,2vw,1.5rem);border:1px solid #e5dccd;border-radius:.875rem;background:#fff;box-shadow:0 2px 7px #102f240a;color:#102f24}
+.benefit-icon{display:grid;place-items:center;width:clamp(2.75rem,4vw,3rem);aspect-ratio:1;border-radius:.7rem;background:#e8efe8;margin-bottom:.65rem}
+.benefit-icon svg{width:1.5rem;height:1.5rem}
+.benefits h3{font-size:clamp(1rem,1.5vw,1.125rem)}
+.benefits p{font-size:clamp(.875rem,1.15vw,1rem);color:#68645c;margin-top:.4rem}
+@media(min-width:64rem){
+  .benefits{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+.steps p{font-size:.91rem;color:var(--muted);margin-top:.28rem}
 .uses{background:linear-gradient(165deg,#f1dfbd,#fff6e3)}
 .scenes{display:grid;gap:.65rem}
 .scenes figure{display:grid;grid-template-columns:4.3rem 1fr;align-items:center;gap:.75rem;border-radius:.6rem;background:#fff9ed;border:1px solid #cba679;overflow:hidden}
@@ -221,7 +233,6 @@ dialog button[aria-pressed="true"]{background:var(--pine);color:var(--cream)}
   .wrap{width:min(100% - 4rem,71rem)}
   .split{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-  .benefits{grid-template-columns:repeat(4,minmax(0,1fr))}
   .offer .split{grid-template-columns:1fr 1fr}
   .mockup{width:92%}
   .mockup .seal{width:5.35rem}
