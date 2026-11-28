@@ -1,41 +1,37 @@
 const gallery = [...document.querySelectorAll('[data-gallery]')]
 const grid = document.querySelector('#modelos')
-const filters = document.querySelector('.filters')
-const expand = document.querySelector('[data-expand]')
-const status = document.querySelector('[data-gallery-status]')
-let category = 'todos'
-let expanded = false
+const indicators = document.querySelector('.gallery-indicators')
+const dots = [...indicators.querySelectorAll('button')]
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 
-function renderGallery(announce = true) {
-  grid.toggleAttribute('data-featured', category === 'todos' && !expanded)
-  let count = 0
-  for (const link of gallery) {
-    const matches = link.dataset.gallery.split(' ').includes(category)
-    link.hidden = category === 'todos' ? (!expanded && link.hasAttribute('data-extra')) : !matches
-    if (!link.hidden) count += 1
-  }
-  expand.hidden = category !== 'todos'
-  expand.textContent = expanded ? 'Ver menos modelos' : 'Ver todos os modelos'
-  expand.setAttribute('aria-expanded', String(expanded))
-  if (announce) status.textContent = `${count} imagens exibidas na galeria.`
+function slideOffset(card) {
+  const left = card.getBoundingClientRect().left - grid.getBoundingClientRect().left + grid.scrollLeft
+  const padding = parseFloat(getComputedStyle(grid).paddingLeft)
+  return Math.max(0, Math.min(left - padding, grid.scrollWidth - grid.clientWidth))
 }
 
-filters.hidden = false
-renderGallery(false)
-filters.addEventListener('click', ({ target }) => {
-  const selected = target.closest('button[data-filter]')
-  if (!selected) return
-  category = selected.dataset.filter
-  for (const filter of filters.querySelectorAll('button')) {
-    filter.setAttribute('aria-pressed', String(filter === selected))
-  }
-  renderGallery()
+let frame
+function syncIndicators() {
+  frame = undefined
+  const distances = gallery.map((card) => Math.abs(grid.scrollLeft - slideOffset(card)))
+  const active = distances.indexOf(Math.min(...distances))
+  dots.forEach((dot, index) => {
+    if (index === active) dot.setAttribute('aria-current', 'true')
+    else dot.removeAttribute('aria-current')
+  })
+}
+
+indicators.hidden = false
+dots.forEach((dot, index) => {
+  dot.addEventListener('click', () => {
+    grid.scrollTo({ left: slideOffset(gallery[index]), behavior: reducedMotion.matches ? 'auto' : 'smooth' })
+  })
 })
-expand.addEventListener('click', () => {
-  expanded = !expanded
-  renderGallery()
-  if (expanded) gallery.find((item) => item.hasAttribute('data-extra'))?.focus()
-})
+grid.addEventListener('scroll', () => {
+  frame ??= requestAnimationFrame(syncIndicators)
+}, { passive: true })
+window.addEventListener('resize', syncIndicators)
+syncIndicators()
 
 const dialog = document.querySelector('#lightbox')
 const title = dialog.querySelector('#lightbox-title')
@@ -64,7 +60,7 @@ function showImage(index) {
   title.textContent = link.dataset.caption || link.querySelector('span').textContent.trim()
   image.src = link.href
   image.alt = thumbnail.alt
-  position.textContent = `${current + 1} / ${slides.length}`
+  position.textContent = `${current + 1}/${slides.length}`
   setZoom(false)
 }
 
@@ -74,7 +70,7 @@ if (typeof dialog.showModal === 'function') {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
       event.preventDefault()
       opener = link
-      slides = link.hasAttribute('data-gallery') ? gallery.filter((item) => !item.hidden) : [link]
+      slides = link.hasAttribute('data-gallery') ? gallery : [link]
       navigation.hidden = slides.length < 2
       showImage(slides.indexOf(link))
       dialog.showModal()
@@ -86,6 +82,7 @@ if (typeof dialog.showModal === 'function') {
   dialog.querySelector('[data-next]').addEventListener('click', () => showImage(current + 1))
   dialog.addEventListener('close', () => opener?.focus())
   dialog.addEventListener('click', (event) => {
+    if (event.target === imagePanel) dialog.close()
     if (event.target !== dialog) return
     const bounds = dialog.getBoundingClientRect()
     if (event.clientX < bounds.left || event.clientX > bounds.right ||

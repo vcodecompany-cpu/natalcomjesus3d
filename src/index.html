@@ -69,25 +69,55 @@
     </div>
   </section>
 
-  <section class="section showroom" id="galeria">
+  <section class="section showroom" id="galeria" aria-labelledby="colecao-titulo">
     <div class="wrap">
-      <div class="section-head"><p class="eyebrow">A COLEÇÃO</p><h2>Conheça sua próxima coleção de Natal</h2><p>Explore os modelos da coleção e escolha seus próximos projetos de impressão 3D.</p></div>
-      <div class="filters" role="group" aria-label="Filtrar modelos" hidden>
-        <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
-        <button type="button" data-filter="jesus" aria-pressed="false">Jesus</button>
-        <button type="button" data-filter="presépios" aria-pressed="false">Presépios</button>
-        <button type="button" data-filter="cristaos" aria-pressed="false">Cristãos</button>
-        <button type="button" data-filter="natalinos" aria-pressed="false">Natalinos</button>
+      <div class="section-head">
+        <p class="eyebrow">CONHEÇA A COLEÇÃO</p>
+        <h2 id="colecao-titulo"><span>{{files}} arquivos STL</span> para dar vida ao seu Natal.</h2>
+        <p>Conheça alguns dos modelos com aparência artesanal de tricô e crochê que fazem parte da sua coleção.</p>
       </div>
       <div class="gallery" id="modelos">
-        <a href="./images/jesus.webp" data-gallery="cristaos jesus" aria-labelledby="modelo-jesus"><img src="./images/jesus.webp" srcset="./images/jesus-320-v2.webp 320w, ./images/jesus.webp 512w" sizes="(min-width: 75rem) 380px, (min-width: 48rem) 31vw, 46vw" width="512" height="512" loading="lazy" alt="Figura de Jesus em creme e vermelho sobre uma base de madeira"><span id="modelo-jesus">Jesus Tricotado</span><b class="card-view" aria-hidden="true">+</b></a>
-        <a href="./images/familia.webp" data-gallery="cristaos presépios" aria-labelledby="modelo-familia"><img src="./images/familia.webp" srcset="./images/familia-240-v2.webp 240w, ./images/familia.webp 512w" sizes="(min-width: 75rem) 380px, (min-width: 48rem) 31vw, 46vw" width="512" height="512" loading="lazy" alt="Maria e José ao lado do Menino Jesus no presépio"><span id="modelo-familia">Sagrada Família e presépio</span><b class="card-view" aria-hidden="true">+</b></a>
-        <a href="./images/noel.webp" data-gallery="natalinos" aria-labelledby="modelo-noel"><img src="./images/noel.webp" srcset="./images/noel-240-v2.webp 240w, ./images/noel.webp 512w" sizes="(min-width: 75rem) 380px, (min-width: 48rem) 31vw, 46vw" width="512" height="512" loading="lazy" alt="Papai Noel com gorro vermelho e barba creme em relevo"><span id="modelo-noel">Papai Noel Tricotado</span><b class="card-view" aria-hidden="true">+</b></a>
-        <a href="./images/menino.webp" data-gallery="cristaos presépios jesus" data-extra aria-labelledby="modelo-menino"><img src="./images/menino.webp" srcset="./images/menino-240-v2.webp 240w, ./images/menino.webp 512w" sizes="(min-width: 75rem) 380px, (min-width: 48rem) 31vw, 46vw" width="512" height="512" loading="lazy" alt="Menino Jesus aconchegado em uma manjedoura com aparência tricotada"><span id="modelo-menino">Menino Jesus Tricotado</span><b class="card-view" aria-hidden="true">+</b></a>
-        <a href="./images/rena.webp" data-gallery="natalinos" data-extra aria-labelledby="modelo-rena"><img src="./images/rena.webp" srcset="./images/rena-240-v2.webp 240w, ./images/rena.webp 512w" sizes="(min-width: 75rem) 380px, (min-width: 48rem) 31vw, 46vw" width="512" height="512" loading="lazy" alt="Rena e boneco de neve com cachecóis vermelhos"><span id="modelo-rena">Rena e Boneco de Neve</span><b class="card-view" aria-hidden="true">+</b></a>
-        <a href="./images/arvores.webp" data-gallery="natalinos" data-extra aria-labelledby="modelo-arvores"><img src="./images/arvores.webp" srcset="./images/arvores-240-v2.webp 240w, ./images/arvores.webp 512w" sizes="(min-width: 75rem) 380px, (min-width: 48rem) 31vw, 46vw" width="512" height="512" loading="lazy" alt="Três árvores de Natal verdes com estrelas douradas"><span id="modelo-arvores">Árvores de Natal</span><b class="card-view" aria-hidden="true">+</b></a>
+        <a href="/images/colecao/Boneco%20de%20Jesus%20em%20Tric%C3%B4%20Natalino.webp" data-gallery aria-labelledby="modelo-1">
+          <img src="/images/colecao/Boneco%20de%20Jesus%20em%20Tric%C3%B4%20Natalino.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Jesus com túnica clara e faixa vermelha sobre uma base de madeira">
+          <span id="modelo-1" class="gallery-name">Jesus Tricotado</span>
+          <span class="card-view" aria-hidden="true">+</span>
+        </a>
+        <a href="/images/colecao/Pres%C3%A9pio%20Natalino%20em%20Textura%20de%20Tric%C3%B4%20%281%29.webp" data-gallery aria-labelledby="modelo-2">
+          <img src="/images/colecao/Pres%C3%A9pio%20Natalino%20em%20Textura%20de%20Tric%C3%B4%20%281%29.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Maria, José e Menino Jesus sob um arco tricotado com estrela">
+          <span id="modelo-2" class="gallery-name">Sagrada Família Tricotada</span>
+          <span class="card-view" aria-hidden="true">+</span>
+        </a>
+        <a href="/images/colecao/Papai%20Noel%20de%20Croch%C3%AA%20na%20Floresta%20Natalina.webp" data-gallery aria-labelledby="modelo-3">
+          <img src="/images/colecao/Papai%20Noel%20de%20Croch%C3%AA%20na%20Floresta%20Natalina.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Papai Noel com gorro vermelho e barba branca com pontos em relevo">
+          <span id="modelo-3" class="gallery-name">Papai Noel Tricotado</span>
+          <span class="card-view" aria-hidden="true">+</span>
+        </a>
+        <a href="/images/colecao/Pres%C3%A9pio%20de%20Croch%C3%AA%20em%20Tons%20Naturais.webp" data-gallery aria-labelledby="modelo-4">
+          <img src="/images/colecao/Pres%C3%A9pio%20de%20Croch%C3%AA%20em%20Tons%20Naturais.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Maria, José, Menino Jesus, ovelha e burro sob um telhado triangular">
+          <span id="modelo-4" class="gallery-name">Presépio Tricotado</span>
+          <span class="card-view" aria-hidden="true">+</span>
+        </a>
+        <a href="/images/colecao/Rena%20de%20Croch%C3%AA%20no%20Est%C3%BAdio%20Natalino.webp" data-gallery aria-labelledby="modelo-5">
+          <img src="/images/colecao/Rena%20de%20Croch%C3%AA%20no%20Est%C3%BAdio%20Natalino.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Rena com cachecol vermelho e chifres tricotados sobre uma base de madeira">
+          <span id="modelo-5" class="gallery-name">Rena Tricotada</span>
+          <span class="card-view" aria-hidden="true">+</span>
+        </a>
+        <a href="/images/colecao/Boneco%20de%20Neve%20em%20Croch%C3%AA%20Festivo.webp" data-gallery aria-labelledby="modelo-6">
+          <img src="/images/colecao/Boneco%20de%20Neve%20em%20Croch%C3%AA%20Festivo.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Boneco de neve com gorro vermelho e braços de galhos sobre uma base de madeira">
+          <span id="modelo-6" class="gallery-name">Boneco de Neve Tricotado</span>
+          <span class="card-view" aria-hidden="true">+</span>
+        </a>
       </div>
-      <div class="gallery-action"><button type="button" class="outline" data-expand aria-controls="modelos" aria-expanded="false" hidden>Ver todos os modelos</button><p data-gallery-status class="sr-only" role="status"></p></div>
+      <div class="gallery-indicators" role="group" aria-label="Navegação da galeria" hidden>
+        <button type="button" aria-label="Ir para Jesus Tricotado" aria-controls="modelos" aria-current="true"></button>
+        <button type="button" aria-label="Ir para Sagrada Família Tricotada" aria-controls="modelos"></button>
+        <button type="button" aria-label="Ir para Papai Noel Tricotado" aria-controls="modelos"></button>
+        <button type="button" aria-label="Ir para Presépio Tricotado" aria-controls="modelos"></button>
+        <button type="button" aria-label="Ir para Rena Tricotada" aria-controls="modelos"></button>
+        <button type="button" aria-label="Ir para Boneco de Neve Tricotado" aria-controls="modelos"></button>
+      </div>
+      <p class="gallery-inclusion"><span aria-hidden="true">✓</span> Todos esses modelos estão inclusos na sua coleção!</p>
+      <p class="gallery-note">Imagens ilustrativas dos modelos digitais. As cores e o acabamento podem variar conforme a impressão.</p>
     </div>
   </section>
 

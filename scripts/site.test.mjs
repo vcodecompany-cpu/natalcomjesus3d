@@ -28,8 +28,8 @@ test('os cinco CTAs apontam para o mesmo checkout e as imagens existem em WebP',
   const ctas = [...html.matchAll(/data-buy="[^"]+" href="([^"]+)"/g)]
   assert.equal(ctas.length, 5)
   for (const [, href] of ctas) assert.equal(href, checkout)
-  for (const [, src] of html.matchAll(/<img src="(\.\/images\/[^"]+)"/g)) {
-    const asset = await readFile(new URL('../dist/' + src, import.meta.url))
+  for (const [, src] of html.matchAll(/<img src="(\.?\/images\/[^"]+)"/g)) {
+    const asset = await readFile(new URL('../dist/' + src.replace(/^\//, ''), import.meta.url))
     assert.equal(asset.toString('ascii', 8, 12), 'WEBP')
   }
 })
