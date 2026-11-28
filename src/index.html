@@ -285,25 +285,83 @@
     </div>
   </section>
 
-  <section class="section assurance" id="garantia">
-    <div class="wrap split">
-      <div class="guarantee"><span class="seal" aria-hidden="true"><b>7</b> DIAS</span><h2>7 dias para avaliar sua compra.</h2><p>Você pode solicitar o reembolso dentro desse prazo.</p></div>
-      <div class="faq" id="faq">
-        <h2>Perguntas frequentes</h2>
-        <details><summary>O que vou receber?</summary><p>Uma coleção digital de {{files}} arquivos STL para impressão 3D. A entrega é dos arquivos.</p></details>
-        <details><summary>São 48 modelos diferentes?</summary><p>São {{files}} arquivos STL. Alguns são partes de um mesmo modelo.</p></details>
-        <details><summary>Preciso de uma impressora 3D?</summary><p>Você precisa ter acesso a uma impressora 3D e saber o básico de fatiamento para preparar as peças.</p></details>
-        <details><summary>Preciso saber modelar?</summary><p>A geometria já está nos arquivos STL. Escolha o modelo e configure a impressão no seu fatiador.</p></details>
-        <details><summary>Funciona no meu fatiador?</summary><p>Bambu Studio, OrcaSlicer, Cura e PrusaSlicer importam STL. O formato descreve a geometria. Defina cores, material, escala, orientação e suportes conforme a peça e o equipamento. Consulte a estimativa de tempo no fatiador.</p></details>
-        <details><summary>Preciso de AMS?</summary><p>Para importar o STL ou imprimir em uma única cor, você pode preparar o projeto sem AMS.</p></details>
-        <details><summary>Posso imprimir em uma única cor?</summary><p>Sim. O relevo dos modelos faz parte da geometria e pode aparecer em uma impressão de cor única.</p></details>
-        <details><summary>Como recebo os arquivos?</summary><p>Após a confirmação do pagamento, siga as instruções de acesso da sua compra digital.</p></details>
-        <details><summary>Como funciona a garantia?</summary><p>Você tem 7 dias para avaliar a compra e solicitar o reembolso dentro desse prazo.</p></details>
+  <section class="assurance" id="garantia" aria-labelledby="garantia-titulo">
+    <div class="wrap guarantee">
+      <svg class="guarantee-badge" viewBox="0 0 120 132" aria-hidden="true" focusable="false">
+        <path d="M60 5 110 21v36c0 34-20 57-50 70C30 114 10 91 10 57V21Z" fill="#102f24" stroke="#e8b95e" stroke-width="3"/>
+        <text x="60" y="62" text-anchor="middle" fill="#fff4de" font-size="47" font-weight="850">7</text>
+        <text x="60" y="83" text-anchor="middle" fill="#e8b95e" font-size="13" font-weight="800" letter-spacing="2">DIAS</text>
+        <path d="m53 99 5 5 10-11" fill="none" stroke="#e8b95e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <p class="eyebrow">COMPRE COM TRANQUILIDADE</p>
+        <h2 id="garantia-titulo">Sua compra protegida por 7 dias.</h2>
+        <p>Você tem 7 dias para conhecer a coleção. Caso ela não atenda às suas expectativas, poderá solicitar o reembolso integral dentro desse prazo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section" id="faq" aria-labelledby="faq-titulo">
+    <div class="wrap faq">
+      <div class="section-head"><p class="eyebrow">TIRE SUAS DÚVIDAS</p><h2 id="faq-titulo">Perguntas frequentes</h2></div>
+      <div class="faq-questions">
+        <details name="faq-colecao">
+          <summary aria-controls="faq-resposta-1">O que está incluso na coleção?</summary>
+          <p id="faq-resposta-1">Você receberá {{files}} arquivos digitais STL de Jesus, presépios e personagens natalinos em estilo tricotado. Alguns arquivos correspondem a partes de um mesmo modelo. O produto é exclusivamente digital.</p>
+        </details>
+        <details name="faq-colecao">
+          <summary aria-controls="faq-resposta-2">Como recebo minha coleção?</summary>
+          <p id="faq-resposta-2">Após a confirmação do pagamento, você receberá as instruções para acessar sua coleção digital e baixar os arquivos.</p>
+        </details>
+        <details name="faq-colecao">
+          <summary aria-controls="faq-resposta-3">Preciso saber modelagem 3D?</summary>
+          <p id="faq-resposta-3">Não! Basta escolher o modelo, abrir o arquivo no seu fatiador e preparar a impressão conforme as configurações da sua impressora.</p>
+        </details>
+        <details name="faq-colecao">
+          <summary aria-controls="faq-resposta-4">Os arquivos são compatíveis com minha impressora 3D?</summary>
+          <p id="faq-resposta-4">Os arquivos estão no formato STL, que pode ser importado pelo Bambu Studio, OrcaSlicer, Cura e PrusaSlicer. As configurações de impressão e o acabamento dependem do modelo e da sua impressora.</p>
+        </details>
+        <details name="faq-colecao">
+          <summary aria-controls="faq-resposta-5">Posso vender as peças que imprimir?</summary>
+          <p id="faq-resposta-5">A venda de peças físicas depende da licença da coleção. A autorização para uso comercial ainda não está confirmada. A redistribuição dos arquivos digitais exige autorização própria.</p>
+        </details>
+        <details name="faq-colecao">
+          <summary aria-controls="faq-resposta-6">Tenho garantia na minha compra?</summary>
+          <p id="faq-resposta-6">Sim! Você tem 7 dias para conhecer a coleção e solicitar o reembolso integral caso ela não atenda às suas expectativas.</p>
+        </details>
+      </div>
+      <div class="faq-buy">
+        <a class="cta" data-buy="final" href="{{checkout}}">QUERO MINHA COLEÇÃO POR {{displayPrice}} <span aria-hidden="true">→</span></a>
+        <p>Pagamento único • Garantia de 7 dias</p>
       </div>
     </div>
   </section>
 </main>
-<footer><div class="wrap foot"><div><strong>STL BOX</strong><p>{{name}} · Produto digital</p><small>© STL BOX. Todos os direitos reservados.</small></div><a href="#garantia">Garantia e reembolso</a><a class="cta small" data-buy="final" href="{{checkout}}">Comprar por {{displayPrice}}</a></div></footer>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="footer-wordmark">STL <span>BOX</span></p>
+        <p class="footer-slogan">Criatividade em cada camada.</p>
+        <p>Coleções digitais para apaixonados por impressão 3D.</p>
+      </div>
+      <nav aria-label="Informações institucionais">
+        <h2>Informações</h2>
+        <a href="#garantia">Garantia e reembolso</a>
+        <a href="https://www.cakto.com.br/politica-de-privacidade">Privacidade no checkout Cakto</a>
+      </nav>
+      <div>
+        <h2>Atendimento</h2>
+        <p>Suporte ao cliente</p>
+        <p class="footer-payment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg> Pagamento via Cakto</p>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>Produto exclusivamente digital. Nenhuma peça física será enviada.</p>
+      <p>© {{copyrightYear}} STL BOX. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>
 <aside class="mobile-buy" hidden aria-label="Comprar coleção">
   <strong>{{displayPrice}}</strong><a class="cta small" data-buy="barra-mobile" href="{{checkout}}">QUERO MEU PACK <span aria-hidden="true">→</span></a>
 </aside>

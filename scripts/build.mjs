@@ -20,6 +20,7 @@ const schema = {
 
 const values = {
   ...product,
+  copyrightYear: new Intl.DateTimeFormat('pt-BR', { year: 'numeric', timeZone: 'America/Sao_Paulo' }).format(new Date()),
   schema: JSON.stringify(schema).replaceAll('<', '\\u003c'),
   robots: preview ? 'noindex, nofollow' : 'index, follow, max-image-preview:large',
   technical: renderTechnicalShowcase(),

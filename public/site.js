@@ -23,17 +23,19 @@ for (const link of document.querySelectorAll('[data-buy]')) {
 const sticky = document.querySelector('.mobile-buy')
 const heroBuy = document.querySelector('[data-buy="hero"]')
 const bottom = document.querySelector('footer')
-const offer = document.querySelector('#oferta')
+const purchaseSections = [...document.querySelectorAll('#oferta, #faq')]
 const viewport = window.visualViewport
 let scrollFrame
 function updateSticky() {
   scrollFrame = undefined
   const height = viewport?.height ?? window.innerHeight
   const offset = viewport?.offsetTop ?? 0
-  const offerBounds = offer.getBoundingClientRect()
-  const offerVisible = offerBounds.bottom > offset && offerBounds.top < offset + height
+  const purchaseSectionVisible = purchaseSections.some((section) => {
+    const bounds = section.getBoundingClientRect()
+    return bounds.bottom > offset && bounds.top < offset + height
+  })
   sticky.hidden = (viewport?.scale ?? 1) > 1.02 || height < 300 ||
-    heroBuy.getBoundingClientRect().bottom > offset || offerVisible ||
+    heroBuy.getBoundingClientRect().bottom > offset || purchaseSectionVisible ||
     bottom.getBoundingClientRect().top < offset + height
 }
 function scheduleSticky() {
