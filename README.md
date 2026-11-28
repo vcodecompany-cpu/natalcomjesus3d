@@ -14,7 +14,7 @@ A página é montada a partir de `src/index.html`. Preço, checkout, contagem de
 
 ## Imagens e dados reais
 
-A capa promocional veio da oferta oficial da STL BOX no checkout Cakto. A galeria e as imagens de textura usam ilustrações de referência. Troque-as pelos renders autorizados ou por fotos de peças impressas e atualize as legendas, textos alternativos, dimensões e variantes responsivas. As imagens comparativas ilustram superfícies distintas. Um slider de sobreposição faz sentido quando houver duas imagens reais enquadradas da mesma maneira.
+A capa promocional veio da oferta oficial da STL BOX no checkout Cakto. As imagens da galeria são representações dos modelos confirmadas pelo proprietário. A demonstração do relevo usa um detalhe dessa galeria. Renders pareados da mesma geometria são necessários para um comparador antes/depois. Uma prévia 3D exigiria uma malha simplificada com autorização de publicação.
 
 A área técnica em `scripts/technical.mjs` aceita sessões de fatiamento verificadas. Registre modelo, captura real, dimensões, impressora, material, altura de camada, perfil, estimativa de tempo e filamento, suportes e quantidade por mesa. Sem sessões validadas, a página mostra as instruções de fatiamento.
 
@@ -24,8 +24,10 @@ Os CTAs usam o link Cakto centralizado e encaminham `utm_*` e `fbclid` recebidos
 
 ## Vercel e indexação
 
-A configuração `vercel.json` define o build, a saída `dist/` e o cache dos assets em `/images/`. A integração Git da Vercel pode gerar um Preview para a branch `feat/landing-page-v2`. Valide-o antes de aprovar o merge na branch de produção. Builds com `VERCEL_ENV=preview` ou `development` recebem `noindex, nofollow` no HTML.
+A configuração `vercel.json` define o build, a saída `dist/` e o cache dos assets em `/images/`. A integração Git da Vercel pode gerar um Preview para a branch `feat/landing-page-v3`. Valide-o antes de aprovar o merge na branch de produção. Builds com `VERCEL_ENV=preview` ou `development` recebem `noindex, nofollow` no HTML.
 
 Após a publicação, confira se a URL canônica e a imagem social respondem no domínio principal. Verifique a propriedade de prefixo `https://stlbox.vercel.app/` no Google Search Console e envie `https://stlbox.vercel.app/sitemap.xml`. A verificação depende do acesso à propriedade.
 
 Antes da publicação, confirme o catálogo com o manifesto dos 48 STL, as licenças de cada modelo, o canal oficial de suporte, os dados do vendedor e os documentos oficiais de termos, privacidade e reembolso.
+
+O banner de topo do checkout e as instruções de instalação estão em [review/v3/CAKTO.md](review/v3/CAKTO.md).

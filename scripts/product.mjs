@@ -7,5 +7,5 @@ export const product = {
   files: 48,
   url: 'https://stlbox.vercel.app/',
   checkout: 'https://pay.cakto.com.br/fvoyb27_1383769',
-  description: 'Conheça o Natal com Jesus 3D: 48 arquivos STL com modelos cristãos e natalinos de aparência tricotada. Coleção digital por R$ 29,90.',
+  description: 'Imprima Jesus, presépios e personagens natalinos com aparência de crochê. Conheça a coleção de 48 arquivos STL por R$ 29,90.',
 }

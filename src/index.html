@@ -12,15 +12,15 @@
 <meta property="og:title" content="{{name}}">
 <meta property="og:description" content="{{description}}">
 <meta property="og:url" content="{{url}}">
-<meta property="og:image" content="{{url}}images/social-v2.jpg">
+<meta property="og:image" content="{{url}}images/social-v3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Arte ilustrativa da coleção Natal com Jesus 3D — Edição Tricotada">
+<meta property="og:image:alt" content="Capa oficial da coleção Natal com Jesus 3D — Edição Tricotada">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{name}}">
 <meta name="twitter:description" content="{{description}}">
-<meta name="twitter:image" content="{{url}}images/social-v2.jpg">
-<meta name="twitter:image:alt" content="Arte ilustrativa da coleção Natal com Jesus 3D">
+<meta name="twitter:image" content="{{url}}images/social-v3.jpg">
+<meta name="twitter:image:alt" content="Capa oficial da coleção Natal com Jesus 3D">
 <meta name="robots" content="{{robots}}">
 <meta name="meta-pixel-id" content="">
 <link rel="icon" href="/favicon.webp" type="image/webp">
@@ -39,161 +39,140 @@
   </div>
 </header>
 <main id="conteudo">
-  <section id="inicio" class="hero dark">
-    <div class="wrap split hero-grid">
+  <section class="hero campaign" id="inicio">
+    <div class="wrap hero-grid">
       <div class="hero-heading">
-        <p class="eyebrow">COLEÇÃO DIGITAL <span>•</span> EDIÇÃO TRICOTADA</p>
+        <p class="eyebrow">STL BOX <span aria-hidden="true">✦</span> EDIÇÃO TRICOTADA</p>
         <h1>Parece crochê, mas saiu de uma <em>impressora 3D!</em></h1>
       </div>
       <figure class="hero-photo">
         <picture>
-          <source type="image/avif" srcset="./images/capa-360-v2.avif 360w, ./images/capa-672-v2.avif 672w, ./images/capa-768-v2.avif 768w" sizes="(min-width: 75rem) 535px, (min-width: 48rem) 45vw, calc(100vw - 32px)">
-          <img src="./images/capa-640-v2.webp" srcset="./images/capa-360-v2.webp 360w, ./images/capa-640-v2.webp 640w, ./images/capa-768-v2.webp 768w" sizes="(min-width: 75rem) 535px, (min-width: 48rem) 45vw, calc(100vw - 32px)" width="640" height="640" fetchpriority="high" alt="Capa Natal com Jesus 3D, Edição Tricotada, com Jesus e Papai Noel em estilo artesanal e selo de 48 arquivos STL">
+          <source type="image/avif" srcset="./images/capa-360-v2.avif 360w, ./images/capa-672-v2.avif 672w, ./images/capa-768-v2.avif 768w" sizes="(min-width: 75rem) 535px, (min-width: 48rem) 45vw, min(100vw - 64px, 280px)">
+          <img src="./images/capa-640-v2.webp" srcset="./images/capa-360-v2.webp 360w, ./images/capa-640-v2.webp 640w, ./images/capa-768-v2.webp 768w" sizes="(min-width: 75rem) 535px, (min-width: 48rem) 45vw, min(100vw - 64px, 280px)" width="640" height="640" fetchpriority="high" alt="Capa Natal com Jesus 3D, Edição Tricotada, com Jesus e Papai Noel em estilo artesanal e selo de 48 arquivos STL">
         </picture>
-        <figcaption>Arte promocional ilustrativa</figcaption>
       </figure>
       <div class="hero-copy">
-        <p class="lead">Imprima Jesus, presépios e personagens natalinos com a beleza artesanal do tricô e do crochê, sem precisar modelar do zero.</p>
-        <ul class="hero-facts"><li><strong>{{files}} arquivos STL</strong></li><li>Modelos cristãos e natalinos</li><li>Aparência artesanal</li><li>Entrega digital</li></ul>
-        <a class="cta" data-buy="hero" href="{{checkout}}">Quero minha coleção — {{displayPrice}}</a>
-        <p class="micro">Pagamento único • Entrega digital • Garantia de 7 dias</p>
+        <p class="lead">{{files}} arquivos STL cristãos e natalinos para imprimir peças encantadoras, sem modelar do zero.</p>
+        <p class="features">Textura tricotada <span>·</span> Acesso digital</p>
+        <div class="buy-row"><strong>{{displayPrice}}</strong><a class="cta" data-buy="hero" href="{{checkout}}">Quero meus {{files}} arquivos STL</a></div>
+        <p class="micro">Pagamento único • Garantia de 7 dias</p>
       </div>
+    </div>
+  </section>
+
+  <section class="section showroom" id="galeria">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">A COLEÇÃO</p><h2>Conheça sua próxima coleção de Natal</h2><p>Explore os modelos da coleção e escolha seus próximos projetos de impressão 3D.</p></div>
+      <div class="filters" role="group" aria-label="Filtrar modelos" hidden>
+        <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-filter="jesus" aria-pressed="false">Jesus</button>
+        <button type="button" data-filter="presépios" aria-pressed="false">Presépios</button>
+        <button type="button" data-filter="cristaos" aria-pressed="false">Cristãos</button>
+        <button type="button" data-filter="natalinos" aria-pressed="false">Natalinos</button>
+      </div>
+      <div class="gallery" id="modelos">
+        <a href="./images/jesus.webp" data-gallery="cristaos jesus" aria-labelledby="modelo-jesus"><img src="./images/jesus.webp" srcset="./images/jesus-320-v2.webp 320w, ./images/jesus.webp 512w" sizes="(min-width: 75rem) 380px, (min-width: 48rem) 31vw, 46vw" width="512" height="512" loading="lazy" alt="Figura de Jesus em creme e vermelho sobre uma base de madeira"><span id="modelo-jesus">Jesus Tricotado</span><b class="card-view" aria-hidden="true">+</b></a>
+        <a href="./images/familia.webp" data-gallery="cristaos presépios" aria-labelledby="modelo-familia"><img src="./images/familia.webp" srcset="./images/familia-240-v2.webp 240w, ./images/familia.webp 512w" sizes="(min-width: 75rem) 380px, (min-width: 48rem) 31vw, 46vw" width="512" height="512" loading="lazy" alt="Maria e José ao lado do Menino Jesus no presépio"><span id="modelo-familia">Sagrada Família e presépio</span><b class="card-view" aria-hidden="true">+</b></a>
+        <a href="./images/noel.webp" data-gallery="natalinos" aria-labelledby="modelo-noel"><img src="./images/noel.webp" srcset="./images/noel-240-v2.webp 240w, ./images/noel.webp 512w" sizes="(min-width: 75rem) 380px, (min-width: 48rem) 31vw, 46vw" width="512" height="512" loading="lazy" alt="Papai Noel com gorro vermelho e barba creme em relevo"><span id="modelo-noel">Papai Noel Tricotado</span><b class="card-view" aria-hidden="true">+</b></a>
+        <a href="./images/menino.webp" data-gallery="cristaos presépios jesus" data-extra aria-labelledby="modelo-menino"><img src="./images/menino.webp" srcset="./images/menino-240-v2.webp 240w, ./images/menino.webp 512w" sizes="(min-width: 75rem) 380px, (min-width: 48rem) 31vw, 46vw" width="512" height="512" loading="lazy" alt="Menino Jesus aconchegado em uma manjedoura com aparência tricotada"><span id="modelo-menino">Menino Jesus Tricotado</span><b class="card-view" aria-hidden="true">+</b></a>
+        <a href="./images/rena.webp" data-gallery="natalinos" data-extra aria-labelledby="modelo-rena"><img src="./images/rena.webp" srcset="./images/rena-240-v2.webp 240w, ./images/rena.webp 512w" sizes="(min-width: 75rem) 380px, (min-width: 48rem) 31vw, 46vw" width="512" height="512" loading="lazy" alt="Rena e boneco de neve com cachecóis vermelhos"><span id="modelo-rena">Rena e Boneco de Neve</span><b class="card-view" aria-hidden="true">+</b></a>
+        <a href="./images/arvores.webp" data-gallery="natalinos" data-extra aria-labelledby="modelo-arvores"><img src="./images/arvores.webp" srcset="./images/arvores-240-v2.webp 240w, ./images/arvores.webp 512w" sizes="(min-width: 75rem) 380px, (min-width: 48rem) 31vw, 46vw" width="512" height="512" loading="lazy" alt="Três árvores de Natal verdes com estrelas douradas"><span id="modelo-arvores">Árvores de Natal</span><b class="card-view" aria-hidden="true">+</b></a>
+      </div>
+      <div class="gallery-action"><button type="button" class="outline" data-expand aria-controls="modelos" aria-expanded="false" hidden>Ver todos os modelos</button><p data-gallery-status class="sr-only" role="status"></p></div>
+    </div>
+  </section>
+
+  <section class="section texture" id="textura">
+    <div class="wrap split">
+      <div class="texture-copy"><p class="eyebrow">O DIFERENCIAL TRICOTADO</p><h2>Não é lã.<br>É impressão 3D.</h2><p>Detalhes em relevo que reproduzem a beleza do tricô e do crochê.</p></div>
+      <figure class="texture-media">
+        <a href="./images/relevo-v3.webp" data-zoom data-caption="Relevo do Jesus Tricotado" aria-label="Ampliar detalhe do relevo do Jesus Tricotado"><img src="./images/relevo-v3.webp" width="304" height="224" loading="lazy" alt="Detalhe da túnica creme e do manto vermelho no modelo Jesus Tricotado"><span>Ampliar detalhe <b aria-hidden="true">+</b></span></a>
+        <figcaption>Detalhe da representação do modelo Jesus Tricotado.</figcaption>
+      </figure>
     </div>
   </section>
 
   <section class="section advantages" id="vantagens">
     <div class="wrap">
-      <div class="section-head"><p class="eyebrow">POR QUE A EDIÇÃO TRICOTADA</p><h2>Mais possibilidades para sua impressora 3D neste Natal</h2><p>Imprima peças diferentes, prepare presentes e organize seus próximos projetos.</p></div>
+      <div class="section-head"><h2>Mais criatividade. Menos tempo procurando arquivos.</h2></div>
       <div class="benefits">
-        <article><h3>{{files}} arquivos STL</h3><p>Projetos cristãos e natalinos reunidos em uma coleção.</p></article>
-        <article><h3>Textura artesanal</h3><p>Relevos inspirados no tricô e no crochê, presentes na geometria.</p></article>
-        <article><h3>Sem modelar do zero</h3><p>Escolha o arquivo e prepare o projeto no fatiador.</p></article>
-        <article><h3>Economize tempo</h3><p>Encontre os projetos juntos, sem procurar cada arquivo separadamente.</p></article>
-        <article><h3>Mais possibilidades de produção</h3><p>Crie miniaturas, presentes e composições natalinas.</p></article>
-        <article><h3>Potencial comercial</h3><p>Planeje a venda de peças físicas somente para modelos cuja licença permita essa finalidade.</p></article>
+        <article><span aria-hidden="true">▤</span><h3>{{files}} arquivos STL</h3><p>Uma coleção cristã e natalina em um só lugar.</p></article>
+        <article><span aria-hidden="true">✺</span><h3>Textura da edição</h3><p>Pontos inspirados no tricô e no crochê.</p></article>
+        <article><span aria-hidden="true">⊞</span><h3>Sem modelar do zero</h3><p>Escolha um arquivo e prepare sua impressão.</p></article>
+        <article><span aria-hidden="true">✧</span><h3>Mais possibilidades</h3><p>Crie presentes, decorações e miniaturas.</p></article>
       </div>
     </div>
   </section>
 
-  <section class="section pain">
-    <div class="wrap split story">
-      <div><p class="eyebrow">PREPARE SEUS PROJETOS</p><h2>Sua impressora 3D já está preparada para o Natal?</h2></div>
-      <div><p>O Natal está chegando. Entre a busca por modelos, os arquivos parecidos e o tempo de preparação, fica mais difícil decidir o que imprimir primeiro.</p><p>Comece com uma coleção reunida. Escolha um presépio para a decoração, uma miniatura para presentear ou vários personagens para compor uma cena. Assim você pode planejar os projetos com antecedência.</p></div>
-    </div>
-  </section>
-
-  <section class="section soft">
+  <section class="section uses">
     <div class="wrap">
-      <div class="section-head"><p class="eyebrow">ACABAMENTO</p><h2>Não é apenas mais um STL. É uma nova maneira de imprimir o Natal.</h2><p>Compare o visual liso com o efeito dos pontos em relevo.</p></div>
-      <div class="two comparison">
-        <figure><a href="./images/liso.webp" data-zoom data-caption="Estilo tradicional"><img src="./images/liso.webp" srcset="./images/liso-240-v2.webp 240w, ./images/liso.webp 512w" sizes="(min-width: 75rem) 580px, 46vw" loading="lazy" width="512" height="512" alt="Ampliar ilustração do estilo tradicional com superfície lisa"></a><figcaption><strong>Estilo tradicional</strong><small>Superfície lisa e acabamento convencional · ilustração</small></figcaption></figure>
-        <figure><a href="./images/textura.webp" data-zoom data-caption="Edição Tricotada"><img src="./images/textura.webp" srcset="./images/textura-240-v2.webp 240w, ./images/textura.webp 512w" sizes="(min-width: 75rem) 580px, 46vw" loading="lazy" width="512" height="512" alt="Ampliar ilustração da textura em relevo com pontos de crochê"></a><figcaption><strong>Estilo tricotado</strong><small>Pontos em relevo e aparência artesanal · ilustração</small></figcaption></figure>
+      <div class="section-head"><h2>Decore. Presenteie. Crie.</h2><p>Escolha agora o que quer imprimir a tempo do Natal.</p></div>
+      <div class="scenes">
+        <figure><img src="./images/arvores-240-v2.webp" width="240" height="240" loading="lazy" alt="Árvores de Natal verdes com estrelas douradas"><figcaption>Decorações natalinas</figcaption></figure>
+        <figure><img src="./images/rena-240-v2.webp" width="240" height="240" loading="lazy" alt="Rena e boneco de neve da coleção"><figcaption>Presentes e lembrancinhas</figcaption></figure>
+        <figure><img src="./images/menino-240-v2.webp" width="240" height="240" loading="lazy" alt="Miniatura do Menino Jesus na manjedoura"><figcaption>Miniaturas e coleções</figcaption></figure>
       </div>
     </div>
   </section>
 
-  <section class="section" id="galeria">
+  <section class="section workflow" id="funcionamento">
     <div class="wrap">
-      <div class="section-head"><p class="eyebrow">GALERIA DA COLEÇÃO</p><h2>Conheça as peças que vão transformar seus projetos de Natal</h2><p>Explore os estilos da coleção. As imagens são ilustrativas e representam conceitos visuais das peças.</p></div>
-      <div class="filters" role="group" aria-label="Filtrar a galeria" hidden>
-        <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
-        <button type="button" data-filter="cristaos" aria-pressed="false">Cristãos</button>
-        <button type="button" data-filter="natalinos" aria-pressed="false">Natalinos</button>
-      </div>
-      <div class="gallery">
-        <a href="./images/jesus.webp" data-gallery="cristaos" aria-labelledby="modelo-jesus"><img src="./images/jesus.webp" srcset="./images/jesus-320-v2.webp 320w, ./images/jesus.webp 512w" sizes="(min-width: 75rem) 380px, (min-width: 48rem) 31vw, 46vw" width="512" height="512" loading="lazy" alt="Figura de Jesus em creme e vermelho sobre uma base de madeira"><span id="modelo-jesus">Jesus Tricotado</span></a>
-        <a href="./images/familia.webp" data-gallery="cristaos" aria-labelledby="modelo-familia"><img src="./images/familia.webp" srcset="./images/familia-240-v2.webp 240w, ./images/familia.webp 512w" sizes="(min-width: 75rem) 380px, (min-width: 48rem) 31vw, 46vw" width="512" height="512" loading="lazy" alt="Maria e José ao lado do Menino Jesus no presépio"><span id="modelo-familia">Sagrada Família e presépio</span></a>
-        <a href="./images/menino.webp" data-gallery="cristaos" aria-labelledby="modelo-menino"><img src="./images/menino.webp" srcset="./images/menino-240-v2.webp 240w, ./images/menino.webp 512w" sizes="(min-width: 75rem) 380px, (min-width: 48rem) 31vw, 46vw" width="512" height="512" loading="lazy" alt="Menino Jesus aconchegado em uma manjedoura com aparência tricotada"><span id="modelo-menino">Menino Jesus Tricotado</span></a>
-        <a href="./images/noel.webp" data-gallery="natalinos" aria-labelledby="modelo-noel"><img src="./images/noel.webp" srcset="./images/noel-240-v2.webp 240w, ./images/noel.webp 512w" sizes="(min-width: 75rem) 380px, (min-width: 48rem) 31vw, 46vw" width="512" height="512" loading="lazy" alt="Papai Noel com gorro vermelho e barba creme em relevo"><span id="modelo-noel">Papai Noel Tricotado</span></a>
-        <a href="./images/rena.webp" data-gallery="natalinos" aria-labelledby="modelo-rena"><img src="./images/rena.webp" srcset="./images/rena-240-v2.webp 240w, ./images/rena.webp 512w" sizes="(min-width: 75rem) 380px, (min-width: 48rem) 31vw, 46vw" width="512" height="512" loading="lazy" alt="Rena e boneco de neve com cachecóis vermelhos"><span id="modelo-rena">Rena e Boneco de Neve</span></a>
-        <a href="./images/arvores.webp" data-gallery="natalinos" aria-labelledby="modelo-arvores"><img src="./images/arvores.webp" srcset="./images/arvores-240-v2.webp 240w, ./images/arvores.webp 512w" sizes="(min-width: 75rem) 380px, (min-width: 48rem) 31vw, 46vw" width="512" height="512" loading="lazy" alt="Três árvores de Natal verdes com estrelas douradas"><span id="modelo-arvores">Árvores de Natal</span></a>
-      </div>
-      <p class="gallery-note">A coleção também reúne a Cena do Nascimento de Jesus e outros personagens natalinos. São {{files}} arquivos STL, incluindo partes de um mesmo modelo.</p>
-    </div>
-  </section>
-
-  <section class="section catalogue">
-    <div class="wrap split">
-      <figure class="detail"><img src="./images/familia.webp" width="512" height="512" loading="lazy" alt="Ilustração de uma composição de presépio com aparência tricotada"><figcaption>Imagem ilustrativa</figcaption></figure>
-      <div><p class="eyebrow">DO PRESENTE À VITRINE</p><h2>Transforme sua impressora 3D em uma vitrine de Natal</h2><p class="section-copy">Além de decorar e presentear, explore novas possibilidades com miniaturas religiosas, presépios, lembrancinhas cristãs, enfeites e kits de presentes.</p><p>Para comercializar peças físicas, confirme a licença do modelo escolhido antes de oferecer a peça.</p></div>
-    </div>
-  </section>
-
-  <section class="section dark" id="tecnica">
-    <div class="wrap split">
-      <div><p class="eyebrow">PENSADO PARA QUEM IMPRIME</p><h2>Mais praticidade, do arquivo à sua impressora 3D</h2><p class="lead">Ao abrir o STL no fatiador, visualize a geometria e inspecione o relevo. Use a prévia para verificar a escala, a orientação e os parâmetros antes de preparar a impressão.</p><p>Tempo, consumo de material e suportes variam com o modelo, a escala, o equipamento e o perfil de impressão.</p>{{technical}}</div>
-      <figure class="detail"><a href="./images/textura.webp" data-zoom data-caption="Detalhe da textura"><img src="./images/textura.webp" width="512" height="512" loading="lazy" alt="Ampliar detalhe ilustrativo dos pontos em relevo"></a><figcaption>Detalhe ilustrativo da textura</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="section" id="funcionamento">
-    <div class="wrap">
-      <div class="section-head"><p class="eyebrow">COMO FUNCIONA</p><h2>Do STL à sua primeira peça em 3 etapas</h2></div>
-      <ol class="workflow">
-        <li><h3>Receba os arquivos</h3><p>Acesse a coleção digital após a confirmação do pagamento.</p></li>
-        <li><h3>Abra no fatiador</h3><p>Escolha o modelo e ajuste escala, orientação e parâmetros.</p></li>
-        <li><h3>Prepare sua impressão</h3><p>Use as configurações adequadas à sua impressora e ao modelo escolhido.</p></li>
+      <div class="section-head"><p class="eyebrow">DO ARQUIVO À PEÇA</p><h2>Escolha. Fatie. Imprima.</h2></div>
+      <ol class="steps">
+        <li><div><h3>Receba seus arquivos STL</h3><p>Acesse a coleção digital após a confirmação do pagamento.</p></div></li>
+        <li><div><h3>Abra no seu fatiador</h3><p>Escolha o modelo e confira escala e orientação.</p></div></li>
+        <li><div><h3>Prepare a impressão</h3><p>Ajuste as configurações para sua impressora.</p></div></li>
       </ol>
-      <p class="slicers">Exemplos de fatiadores que importam STL <strong>Bambu Studio · OrcaSlicer · Cura · PrusaSlicer</strong></p>
+      <p class="slicers"><strong>Fatiadores que importam STL</strong> <span>Bambu Studio · OrcaSlicer · Cura · PrusaSlicer</span></p>
     </div>
   </section>
 
-  <section class="section soft">
+  <section class="section offer campaign" id="oferta">
     <div class="wrap split">
-      <div><p class="eyebrow">PARA QUEM É</p><h2>Para quem quer fazer mais com sua impressora 3D neste Natal</h2></div>
-      <div><ul class="check"><li>Makers e entusiastas que querem imprimir modelos sem desenhá-los do zero.</li><li>Quem prepara presentes, decorações natalinas ou miniaturas religiosas.</li><li>Empreendedores interessados em renovar o catálogo com modelos devidamente licenciados.</li></ul><p>Você precisa de acesso a uma impressora 3D e conhecimento básico de um fatiador.</p></div>
-    </div>
-  </section>
-
-  <section class="section dark" id="oferta">
-    <div class="wrap split">
-      <div><p class="eyebrow">A COLEÇÃO COMPLETA</p><h2>Leve a coleção completa <em>Natal com Jesus 3D — Edição Tricotada</em></h2>
-      <ul class="check"><li>{{files}} arquivos digitais em formato STL.</li><li>Jesus, presépios e personagens natalinos na mesma coleção.</li><li>Projetos organizados com aparência artesanal.</li><li>Entrega digital e garantia de 7 dias.</li></ul>
-      <p class="micro">Alguns arquivos são partes de um mesmo modelo.</p></div>
-      <div class="offer">
-        <div class="offer-art"><img src="./images/capa-360-v2.webp" width="360" height="360" loading="lazy" alt="Capa ilustrativa da Edição Tricotada"><div><b>STL BOX</b><strong>Edição Tricotada</strong><small>Imagem ilustrativa</small></div></div><p class="eyebrow">PAGAMENTO ÚNICO</p><p class="price">{{displayPrice}}</p>
-        <a class="cta" data-buy="oferta" href="{{checkout}}">Quero acessar a coleção completa</a>
-        <p class="micro">Entrega digital · Sem mensalidade</p>
+      <div class="mockup">
+        <img src="./images/capa-640-v2.webp" srcset="./images/capa-360-v2.webp 360w, ./images/capa-640-v2.webp 640w" sizes="(min-width: 48rem) 43vw, 72vw" width="640" height="640" loading="lazy" alt="Capa oficial Natal com Jesus 3D, Edição Tricotada, com Jesus e Papai Noel">
+        <span class="seal" aria-label="Garantia de 7 dias"><b>7</b> DIAS</span>
+      </div>
+      <div class="offer-content">
+        <p class="eyebrow">NATAL COM JESUS 3D · EDIÇÃO TRICOTADA</p>
+        <h2>Seu Natal começa com uma nova coleção.</h2>
+        <ul class="check"><li>{{files}} arquivos STL</li><li>Modelos cristãos e natalinos</li><li>Texturas inspiradas em tricô e crochê</li><li>Acesso digital</li></ul>
+        <p class="price">{{displayPrice}}</p>
+        <p>Pagamento único</p>
+        <a class="cta" data-buy="oferta" href="{{checkout}}">Quero a coleção completa</a>
+        <p class="micro">Compra segura • Sem mensalidade</p>
+        <p class="offer-note">Alguns arquivos correspondem a partes de um mesmo modelo.</p>
       </div>
     </div>
   </section>
 
-  <section class="section soft" id="garantia">
-    <div class="wrap guarantee"><span class="seal" aria-hidden="true">7<small>DIAS</small></span><div><h2>Sua compra protegida por 7 dias</h2><p>Você tem 7 dias para avaliar a compra e solicitar o reembolso dentro desse prazo.</p></div></div>
-  </section>
-
-  <section class="section" id="faq">
-    <div class="wrap faq">
-      <div class="section-head"><p class="eyebrow">DÚVIDAS</p><h2>Perguntas frequentes</h2></div>
-      <details><summary>Recebo peças físicas ou arquivos digitais?</summary><p>Você recebe {{files}} arquivos digitais STL para preparar no fatiador e imprimir com seu equipamento.</p></details>
-      <details><summary>São 48 modelos diferentes?</summary><p>São {{files}} arquivos STL. Alguns correspondem a partes de um mesmo modelo.</p></details>
-      <details><summary>Preciso saber modelar em 3D?</summary><p>A geometria já está no STL. Você precisa de conhecimentos básicos de fatiamento para preparar a impressão.</p></details>
-      <details><summary>Os arquivos funcionam no Bambu Studio?</summary><p>O Bambu Studio importa STL. O formato descreve a geometria e geralmente não carrega cores, materiais ou perfis de impressão. Confira dimensões e configurações para seu equipamento.</p></details>
-      <details><summary>Preciso de AMS para imprimir?</summary><p>Para importar o STL ou imprimir em uma única cor, você pode preparar o projeto sem AMS. Se quiser usar várias cores, configure o fluxo compatível com sua impressora.</p></details>
-      <details><summary>Posso imprimir em uma única cor?</summary><p>Você pode preparar o STL para usar uma única cor. Os detalhes de relevo fazem parte da geometria.</p></details>
-      <details><summary>Os modelos precisam de suportes?</summary><p>A necessidade de suportes e a facilidade de impressão variam com o modelo, a escala, a orientação, o equipamento e os parâmetros. Confira a prévia do fatiamento.</p></details>
-      <details><summary>Quanto tempo demora para imprimir?</summary><p>A estimativa depende do modelo, da escala, da impressora e do perfil utilizado. Consulte a previsão do fatiador depois de preparar a peça.</p></details>
-      <details><summary>Posso vender as peças impressas?</summary><p>A venda de peças físicas depende da licença de cada modelo. Confirme que ela permite o uso comercial antes de vender.</p></details>
-      <details><summary>Os modelos cristãos e natalinos vêm juntos?</summary><p>Sim. Os dois grupos fazem parte da mesma coleção de {{displayPrice}}.</p></details>
-      <details><summary>Como recebo a coleção?</summary><p>Após a confirmação do pagamento, siga as instruções de acesso da sua compra. A entrega é digital.</p></details>
-      <details><summary>O pagamento é recorrente?</summary><p>A coleção custa {{displayPrice}} em pagamento único.</p></details>
-      <details><summary>Como funciona a garantia?</summary><p>Você tem 7 dias para avaliar a compra e solicitar o reembolso dentro desse prazo.</p></details>
+  <section class="section assurance" id="garantia">
+    <div class="wrap split">
+      <div class="guarantee"><span class="seal" aria-hidden="true"><b>7</b> DIAS</span><h2>7 dias para avaliar sua compra.</h2><p>Você pode solicitar o reembolso dentro desse prazo.</p></div>
+      <div class="faq" id="faq">
+        <h2>Perguntas frequentes</h2>
+        <details><summary>O que vou receber?</summary><p>Uma coleção digital de {{files}} arquivos STL para impressão 3D. A entrega é dos arquivos.</p></details>
+        <details><summary>São 48 modelos diferentes?</summary><p>São {{files}} arquivos STL. Alguns são partes de um mesmo modelo.</p></details>
+        <details><summary>Preciso de uma impressora 3D?</summary><p>Você precisa ter acesso a uma impressora 3D e saber o básico de fatiamento para preparar as peças.</p></details>
+        <details><summary>Preciso saber modelar?</summary><p>A geometria já está nos arquivos STL. Escolha o modelo e configure a impressão no seu fatiador.</p></details>
+        <details><summary>Funciona no meu fatiador?</summary><p>Bambu Studio, OrcaSlicer, Cura e PrusaSlicer importam STL. O formato descreve a geometria. Defina cores, material, escala, orientação e suportes conforme a peça e o equipamento. Consulte a estimativa de tempo no fatiador.</p></details>
+        <details><summary>Preciso de AMS?</summary><p>Para importar o STL ou imprimir em uma única cor, você pode preparar o projeto sem AMS.</p></details>
+        <details><summary>Posso imprimir em uma única cor?</summary><p>Sim. O relevo dos modelos faz parte da geometria e pode aparecer em uma impressão de cor única.</p></details>
+        <details><summary>Posso vender as peças impressas?</summary><p>A oferta é apresentada para projetos pessoais, decoração e presentes. A compra não concede uma licença comercial confirmada para venda de peças físicas.</p></details>
+        <details><summary>Como recebo os arquivos?</summary><p>Após a confirmação do pagamento, siga as instruções de acesso da sua compra digital.</p></details>
+        <details><summary>Como funciona a garantia?</summary><p>Você tem 7 dias para avaliar a compra e solicitar o reembolso dentro desse prazo.</p></details>
+      </div>
     </div>
-  </section>
-
-  <section class="section dark final">
-    <div class="wrap"><h2>Neste Natal, dê vida a peças que carregam significado.</h2><p>Escolha seus próximos projetos e descubra a beleza da impressão 3D com aparência artesanal.</p><a class="cta" data-buy="final" href="{{checkout}}">Quero minha coleção por {{displayPrice}}</a></div>
   </section>
 </main>
-<footer><div class="wrap foot"><div><strong>STL BOX</strong><p>{{name}} · Produto digital</p><small>© STL BOX. Todos os direitos reservados.</small></div><a href="#garantia">Garantia e reembolso</a></div></footer>
+<footer><div class="wrap foot"><div><strong>STL BOX</strong><p>{{name}} · Produto digital</p><small>© STL BOX. Todos os direitos reservados.</small></div><a href="#garantia">Garantia e reembolso</a><a class="cta small" data-buy="final" href="{{checkout}}">Comprar por {{displayPrice}}</a></div></footer>
 <aside class="mobile-buy" hidden aria-label="Comprar coleção">
-  <div><small>Pagamento único</small><strong>{{displayPrice}}</strong></div><a class="cta small" data-buy="barra-mobile" href="{{checkout}}">Quero a coleção</a>
+  <div><small>Coleção completa</small><strong>{{displayPrice}}</strong></div><a class="cta small" data-buy="barra-mobile" href="{{checkout}}">Quero a coleção</a>
 </aside>
 <dialog id="lightbox" aria-labelledby="lightbox-title">
   <div class="dialog-top"><h2 id="lightbox-title" aria-live="polite"></h2><button type="button" data-close aria-label="Fechar galeria" autofocus>×</button></div>
-  <img id="lightbox-image" alt="">
-  <p>Imagem ilustrativa</p>
-  <div class="dialog-controls"><button type="button" data-prev>Anterior</button><button type="button" data-next>Próxima</button></div>
+  <div class="dialog-image"><img id="lightbox-image" alt=""></div>
+  <div class="dialog-controls"><div class="dialog-nav"><button type="button" data-prev>Anterior</button><span data-position></span><button type="button" data-next>Próxima</button></div><button type="button" data-image-zoom aria-pressed="false">Ampliar</button></div>
 </dialog>
 </body>
 </html>
