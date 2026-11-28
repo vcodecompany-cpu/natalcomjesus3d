@@ -253,21 +253,34 @@
     </div>
   </section>
 
-  <section class="section offer campaign" id="oferta">
-    <div class="wrap split">
-      <div class="mockup">
-        <img src="./images/capa-640-v2.webp" srcset="./images/capa-360-v2.webp 360w, ./images/capa-640-v2.webp 640w" sizes="(min-width: 48rem) 43vw, 72vw" width="640" height="640" loading="lazy" alt="Capa oficial Natal com Jesus 3D, Edição Tricotada, com Jesus e Papai Noel">
-        <span class="seal" aria-label="Garantia de 7 dias"><b>7</b> DIAS</span>
+  <section class="section offer campaign" id="oferta" aria-labelledby="oferta-titulo">
+    <div class="wrap offer-layout">
+      <div class="offer-heading">
+        <p class="eyebrow">NATAL COM JESUS 3D • EDIÇÃO TRICOTADA</p>
+        <h2 id="oferta-titulo">Garanta sua <em>coleção completa</em> de Natal.</h2>
+        <p class="offer-intro">Tudo o que você precisa em uma única coleção de modelos natalinos tricotados para impressão 3D.</p>
       </div>
+      <figure class="mockup">
+        <img src="./images/capa-640-v2.webp" srcset="./images/capa-360-v2.webp 360w, ./images/capa-640-v2.webp 640w" sizes="(min-width: 75rem) 480px, (min-width: 51.25rem) 40vw, (min-width: 22rem) 320px, calc(100vw - 32px)" width="640" height="640" loading="lazy" decoding="async" alt="Capa oficial Natal com Jesus 3D, Edição Tricotada, com Jesus e Papai Noel">
+      </figure>
       <div class="offer-content">
-        <p class="eyebrow">NATAL COM JESUS 3D · EDIÇÃO TRICOTADA</p>
-        <h2>Seu Natal começa com uma nova coleção.</h2>
-        <ul class="check"><li>{{files}} arquivos STL</li><li>Modelos cristãos e natalinos</li><li>Texturas inspiradas em tricô e crochê</li><li>Acesso digital</li></ul>
+        <ul class="offer-includes" role="list">
+          <li><span aria-hidden="true">✓</span> {{files}} arquivos digitais em formato STL.</li>
+          <li><span aria-hidden="true">✓</span> Modelos de Jesus, presépios e personagens natalinos.</li>
+          <li><span aria-hidden="true">✓</span> Texturas de tricô e crochê em relevo.</li>
+          <li><span aria-hidden="true">✓</span> Modelos para decorar, presentear ou vender.</li>
+          <li><span aria-hidden="true">✓</span> Acesso digital após a confirmação do pagamento.</li>
+        </ul>
+        <p class="offer-price-label">Leve a coleção completa por apenas</p>
         <p class="price">{{displayPrice}}</p>
-        <p>Pagamento único</p>
-        <a class="cta" data-buy="oferta" href="{{checkout}}">Quero a coleção completa</a>
-        <p class="micro">Compra segura • Sem mensalidade</p>
-        <p class="offer-note">Alguns arquivos correspondem a partes de um mesmo modelo.</p>
+        <p class="offer-payment">Pagamento único • Sem mensalidade</p>
+        <a class="cta" data-buy="oferta" href="{{checkout}}">QUERO MINHA COLEÇÃO COMPLETA <span aria-hidden="true">→</span></a>
+        <ul class="offer-trust" role="list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Compra segura.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s7-3 7-9V5l-7-3-7 3v8c0 6 7 9 7 9Z"/><path d="m9 12 2 2 4-4"/></svg>Garantia de 7 dias.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m13 2-9 12h7l-1 8 10-12h-8l1-8Z"/></svg>Acesso imediato após a confirmação do pagamento.</li>
+        </ul>
+        <p class="offer-note">Produto digital. Alguns arquivos correspondem a partes de um mesmo modelo.</p>
       </div>
     </div>
   </section>

@@ -227,19 +227,45 @@ a{color:inherit}
   .slicers ul{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 
-.offer{background-color:#271418;background-image:radial-gradient(ellipse at 25% 49%,#816030 0%,#521525 45%,transparent 76%),repeating-linear-gradient(135deg,#ffffff03 0 1px,transparent 1px 10px)}
-.mockup{position:relative;width:min(84%,28rem);margin:auto;padding:.28rem;background:#e9bc67;border-radius:.95rem;box-shadow:0 18px 50px #170407b0;outline:1px dashed #edc87b;outline-offset:6px}
-.mockup img{width:100%;border-radius:.68rem}
+.offer{
+  --offer-gold:#e8b95e;
+  --offer-text:#f8ebd4;
+  background:#65151d;
+  color:#fff4de;
+  padding-block:clamp(2.5rem,6vw,5rem);
+}
+.offer-layout{display:grid;grid-template-areas:"heading" "cover" "content";gap:1.1rem;max-width:71rem}
+.offer-heading{grid-area:heading;text-align:center}
+.offer .eyebrow{color:var(--offer-gold)}
+.offer h2{font:850 clamp(1.75rem,6.8vw,2.25rem)/1.1 var(--sans);letter-spacing:-.045em}
+.offer h2 em{color:var(--offer-gold);font-style:normal}
+.offer-intro{margin:.65rem auto 0;max-width:52ch;color:var(--offer-text);text-wrap:balance}
+.mockup{grid-area:cover;align-self:center;width:min(100%,20rem);margin-inline:auto}
+.mockup img{width:100%;aspect-ratio:1;object-fit:contain;border:1px solid var(--offer-gold);border-radius:1rem;box-shadow:0 .5rem 1.5rem #2d090e50}
+.offer-content{grid-area:content;min-width:0;text-align:center}
+.offer-includes{display:grid;gap:.45rem;margin:0 0 1rem;padding:0;list-style:none;color:var(--offer-text);text-align:left;font-size:clamp(.9375rem,1.35vw,1.0625rem)}
+.offer-includes li{display:flex;gap:.55rem;align-items:baseline}
+.offer-includes li span{flex:0 0 1.15rem;align-self:flex-start;display:grid;place-items:center;aspect-ratio:1;margin-top:.17em;border:1px solid var(--offer-gold);border-radius:50%;color:var(--offer-gold);font-size:.75rem;line-height:1}
+.offer-price-label,.offer-payment{font-size:.9rem;color:var(--offer-text)}
+.price{margin:.15rem 0 .3rem;color:var(--offer-gold);font-weight:850;font-size:clamp(3rem,10vw,3.75rem);line-height:1;white-space:nowrap}
+.offer .cta{gap:.5rem;margin-top:.85rem;width:100%;min-height:56px;border-radius:.7rem;background:#218447;border-color:#a0cfa3;color:#fff;text-wrap:balance}
+.offer .cta:hover{background:#196b38;transform:none}
+.offer .cta span{font-size:1.1rem}
+.offer-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem .75rem;margin:.8rem 0 0;padding:0;list-style:none;color:var(--offer-text);font-size:.8rem}
+.offer-trust li{display:flex;align-items:center;justify-content:center;gap:.3rem}
+.offer-trust svg{flex:0 0 1rem;width:1rem;height:1rem;color:var(--offer-gold)}
+.offer-note{max-width:65ch;margin:.65rem auto 0;color:var(--offer-text);font-size:.8rem}
+@media(min-width:51.25rem){
+  .offer-layout{grid-template-columns:minmax(0,45fr) minmax(0,55fr);grid-template-areas:"cover heading" "cover content";gap:1rem clamp(2rem,4.6vw,4rem)}
+  .offer-heading,.offer-content{text-align:left}
+  .offer h2{font-size:clamp(2.375rem,3.5vw,3rem)}
+  .offer-intro,.offer-note{margin-left:0}
+  .mockup{width:min(100%,30rem)}
+  .price{font-size:clamp(3.5rem,5.4vw,4.5rem)}
+  .offer-trust{justify-content:flex-start}
+}
 .seal{width:4.2rem;aspect-ratio:1;display:grid;place-content:center;text-align:center;border-radius:50%;background:radial-gradient(circle at 30% 15%,#fff0b0,#e5b354 74%);color:#58101a;border:2px solid #6e2130;outline:1px dashed #e5b354;outline-offset:2px;font-weight:900;font-size:.7rem;line-height:1.04}
 .seal b{display:block;font:700 2rem/.9 var(--serif)}
-.mockup .seal{position:absolute;right:-.75rem;bottom:-.6rem;transform:rotate(8deg)}
-.offer-content{min-width:0}
-.check{margin:.9rem 0;padding:0;list-style:none}
-.check li{position:relative;padding-left:1.35rem;margin-top:.24rem}
-.check li::before{content:"✓";position:absolute;left:0;color:var(--gold)}
-.price{color:var(--gold);font-weight:850;font-size:clamp(2.6rem,6vw,4.3rem);line-height:1}
-.offer .cta{margin-top:.75rem;width:min(100%,22rem)}
-.offer-note{font-size:.79rem;color:#ecd5bd;margin-top:.55rem}
 .assurance{background:radial-gradient(ellipse at 12% 0%,#f4deba,#fff9ee 70%)}
 .guarantee{align-self:start;padding:1rem;border:1px dashed #9c6f47;border-radius:.75rem}
 .guarantee .seal{margin-bottom:.75rem}
@@ -280,9 +306,6 @@ dialog button[aria-pressed="true"]{background:var(--pine);color:var(--cream)}
   html{scroll-padding-bottom:1rem}
   .wrap{width:min(100% - 4rem,71rem)}
   .split{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .offer .split{grid-template-columns:1fr 1fr}
-  .mockup{width:92%}
-  .mockup .seal{width:5.35rem}
   .assurance .split{grid-template-columns:1fr 1.7fr;align-items:start}
   .mobile-buy{display:none}
 }
