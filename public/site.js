@@ -1,23 +1,16 @@
-import product from './product-config.js'
-import { checkoutUrl, setupPixel } from './tracking.js'
+import { checkoutUrl } from './tracking.js'
 
-const pixelId = document.querySelector('meta[name="meta-pixel-id"]').content
-let track = () => {}
-let trackingEnabled = false
-
-// Dispatch this event only after the consent manager authorizes marketing.
+const utmify = document.querySelector('#utmify-scripts')
 window.addEventListener('stl:marketing-consent', () => {
-  if (trackingEnabled || !/^\d+$/.test(pixelId)) return
-  trackingEnabled = true
-  track = setupPixel(pixelId)
-  track('ViewContent', product)
-})
+  for (const snippet of utmify.content.querySelectorAll('script')) {
+    const script = document.createElement('script')
+    script.textContent = snippet.textContent
+    document.head.append(script)
+  }
+}, { once: true })
 
 for (const link of document.querySelectorAll('[data-buy]')) {
   link.href = checkoutUrl(link.href, location.search)
-  link.addEventListener('click', (event) => {
-    if (!event.defaultPrevented) track('InitiateCheckout', { ...product, cta_section: link.dataset.buy })
-  })
 }
 
 const sticky = document.querySelector('.mobile-buy')

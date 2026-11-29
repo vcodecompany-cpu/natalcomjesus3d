@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { product } from './product.mjs'
-import { checkoutUrl, setupPixel } from '../public/tracking.js'
+import { checkoutUrl } from '../public/tracking.js'
 
 const checkout = product.checkout
 
@@ -19,9 +19,21 @@ test('mantém os parâmetros próprios do checkout e filtra os demais', () => {
   assert.equal(checkoutUrl(checkout + '?src=oferta', '?src=campanha&utm_medium=cpc'), checkout + '?src=oferta&utm_medium=cpc')
 })
 
-test('Pixel fica inativo com ID vazio ou inválido', () => {
-  setupPixel('')('PageView')
-  setupPixel('exemplo')('PageView')
+test('a UTMify tem dois scripts inertes no head, na ordem fornecida', async () => {
+  const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8')
+  const head = html.split('</head>')[0]
+  const template = head.match(/<template id="utmify-scripts">([\s\S]*?)<\/template>/)
+  assert.ok(template)
+  const sources = [...template[1].matchAll(/atob\("([^"]+)"\)/g)].map(([, payload]) => {
+    const bytes = Buffer.from(payload, 'base64')
+    const length = bytes[0]
+    const data = bytes.subarray(length + 1).map((byte, index) => byte ^ bytes[1 + index % length])
+    return JSON.parse(data.toString('utf8')).url
+  })
+  assert.deepEqual(sources, [
+    'https://cdn.utmify.com.br/scripts/utms/latest.js',
+    'https://cdn.utmify.com.br/scripts/pixel/pixel.js',
+  ])
 })
 
 test('os cinco CTAs apontam para o mesmo checkout e as imagens existem em WebP', async () => {
