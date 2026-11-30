@@ -1,13 +1,21 @@
 import { checkoutUrl } from './tracking.js'
 
+// The marketing scripts remain inactive until explicit consent.
 const utmify = document.querySelector('#utmify-scripts')
-window.addEventListener('stl:marketing-consent', () => {
+let marketingScriptsStarted = false
+function startMarketingScripts() {
+  if (marketingScriptsStarted || !utmify) return
+  marketingScriptsStarted = true
   for (const snippet of utmify.content.querySelectorAll('script')) {
     const script = document.createElement('script')
     script.textContent = snippet.textContent
     document.head.append(script)
   }
-}, { once: true })
+}
+window.addEventListener('stl:marketing-consent', startMarketingScripts, { once: true })
+// Support consent granted before this module loads. A CMP may set this flag
+// only after recording permission, before dispatching the consent event.
+if (window.stlMarketingConsent === true) startMarketingScripts()
 
 for (const link of document.querySelectorAll('[data-buy]')) {
   link.href = checkoutUrl(link.href, location.search)
