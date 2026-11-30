@@ -20,7 +20,7 @@ A área técnica em `scripts/technical.mjs` aceita sessões de fatiamento verifi
 
 ## Checkout e rastreamento
 
-Os CTAs usam o link Cakto centralizado e encaminham `utm_*`, `fbclid` e `src` recebidos na URL, preservando parâmetros já definidos no checkout. A UTMify é a única implementação de rastreamento da landing page. Os dois trechos fornecidos estão no `<head>` e são ativados em ordem, uma única vez, quando a plataforma de consentimento dispara `stl:marketing-consent` na janela após autorização. O projeto ainda precisa dessa conexão com uma plataforma de consentimento. Sem o sinal, o checkout e o repasse direto dos parâmetros continuam funcionando.
+Os CTAs usam o link Cakto centralizado e encaminham `utm_*`, `fbclid` e `src` recebidos na URL, preservando parâmetros já definidos no checkout. A UTMify é a única implementação de rastreamento da landing page. Os dois trechos fornecidos executam diretamente no `<head>`, sem aguardar evento de consentimento. O responsável pelo site deve avaliar a base legal e as obrigações de transparência aplicáveis ao rastreamento.
 
 Configure as regras de início de checkout no pixel da UTMify e confirme, no painel da Cakto, a integração de pagamento aprovado necessária para contabilizar a compra. A landing page não emite eventos de compra.
 

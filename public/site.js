@@ -1,14 +1,5 @@
 import { checkoutUrl } from './tracking.js'
 
-const utmify = document.querySelector('#utmify-scripts')
-window.addEventListener('stl:marketing-consent', () => {
-  for (const snippet of utmify.content.querySelectorAll('script')) {
-    const script = document.createElement('script')
-    script.textContent = snippet.textContent
-    document.head.append(script)
-  }
-}, { once: true })
-
 for (const link of document.querySelectorAll('[data-buy]')) {
   link.href = checkoutUrl(link.href, location.search)
 }

@@ -19,12 +19,11 @@ test('mantém os parâmetros próprios do checkout e filtra os demais', () => {
   assert.equal(checkoutUrl(checkout + '?src=oferta', '?src=campanha&utm_medium=cpc'), checkout + '?src=oferta&utm_medium=cpc')
 })
 
-test('a UTMify tem dois scripts inertes no head, na ordem fornecida', async () => {
+test('a UTMify tem dois scripts ativos no head, na ordem fornecida', async () => {
   const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8')
   const head = html.split('</head>')[0]
-  const template = head.match(/<template id="utmify-scripts">([\s\S]*?)<\/template>/)
-  assert.ok(template)
-  const sources = [...template[1].matchAll(/atob\("([^"]+)"\)/g)].map(([, payload]) => {
+  assert.ok(!head.includes('<template id="utmify-scripts">'))
+  const sources = [...head.matchAll(/atob\("([^"]+)"\)/g)].map(([, payload]) => {
     const bytes = Buffer.from(payload, 'base64')
     const length = bytes[0]
     const data = bytes.subarray(length + 1).map((byte, index) => byte ^ bytes[1 + index % length])
